@@ -1,0 +1,138 @@
+:host {
+    display: block;
+    min-width: 0;
+}
+
+/* Banner layout */
+
+.topbar {
+    height: 76px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding-inline: clamp(20px, 3.1vw, 50px);
+}
+
+/* Breadcrumbs */
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+
+    color: var(--quiet);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.breadcrumbs strong {
+    color: var(--text);
+    font-weight: 690;
+}
+
+.crumb-divider {
+    color: var(--quiet);
+}
+
+/* Right side */
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.topbar-region {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.region-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #30a578;
+}
+
+/* Theme toggle */
+
+.theme-toggle {
+    flex: none;
+    width: 42px;
+    height: 42px;
+
+    display: inline-grid;
+    place-items: center;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+}
+
+.theme-toggle:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Profile avatar */
+
+.header-avatar {
+    flex: none;
+    width: 35px;
+    height: 35px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: #e8e6ff;
+    color: #4a40ad;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+:host-context([data-theme='dark']) .header-avatar {
+    background: #35315c;
+    color: #eeeaff;
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+    .topbar {
+        height: 59px;
+        padding-inline: 18px;
+    }
+
+    .topbar-region {
+        display: none;
+    }
+
+    .topbar-right {
+        gap: 9px;
+    }
+}
