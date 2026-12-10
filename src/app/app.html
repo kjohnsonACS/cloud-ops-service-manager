@@ -54,7 +54,11 @@
   </aside>
 
   <div class="workspace">
-    
+    <app-banner-bar
+      [view]="view()"
+      [theme]="theme()"
+      (themeToggle)="toggleTheme()"
+    />
     <main id="main-content" class="main-content" tabindex="-1">
       <div class="page-heading">
         <div>
