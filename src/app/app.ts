@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { Ec2Instance, InstanceAction, PortalView } from './models/instance.model';
 import { InstanceStore } from './services/instance.store';
+import { BannerBarComponent } from './components/banner-bar/banner-bar.component';
 
 type Theme = 'light' | 'dark';
 type DisplayFilter = 'all' | 'running' | 'stopped' | 'transitioning';
@@ -20,7 +21,7 @@ interface ActionRequest { readonly instanceKey: string; readonly action: Instanc
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [DatePipe],
+  imports: [BannerBarComponent, DatePipe],
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
