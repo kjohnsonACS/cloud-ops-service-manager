@@ -39,41 +39,12 @@
         Loading illustrative infrastructure data…</div>
       } @else {
       @if (view() === 'overview') {
-      <section class="stats-grid" aria-label="Instance summary">
-        <div class="stat-card stat-all">
-          <div class="stat-top"><span>Accessible instances</span><span class="stat-icon" aria-hidden="true"><svg
-                viewBox="0 0 24 24">
-                <rect x="4" y="4" width="16" height="6" rx="1.6" />
-                <rect x="4" y="14" width="16" height="6" rx="1.6" />
-                <path d="M8 7h.01M8 17h.01" />
-              </svg></span></div>
-          <div class="stat-number">{{ store.total() }}</div><span class="stat-foot">Across all permitted accounts</span>
-        </div>
-        <div class="stat-card stat-running">
-          <div class="stat-top"><span>Running</span><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
-                <path d="M12 3v9" />
-                <path d="M7.5 5.5a9 9 0 1 0 9 0" />
-              </svg></span></div>
-          <div class="stat-number">{{ store.running() }}</div><span class="stat-foot"><span class="tiny-dot green"
-              aria-hidden="true"></span> Instances powered on</span>
-        </div>
-        <div class="stat-card stat-stopped">
-          <div class="stat-top"><span>Stopped</span><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
-                <rect x="5" y="5" width="14" height="14" rx="3" />
-                <path d="M9 9h6v6H9z" />
-              </svg></span></div>
-          <div class="stat-number">{{ store.stopped() }}</div><span class="stat-foot"><span class="tiny-dot muted"
-              aria-hidden="true"></span> Instances powered off</span>
-        </div>
-        <div class="stat-card stat-transitioning">
-          <div class="stat-top"><span>In transition</span><span class="stat-icon" aria-hidden="true"><svg
-                viewBox="0 0 24 24">
-                <path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" />
-              </svg></span></div>
-          <div class="stat-number">{{ store.transitioning() }}</div><span class="stat-foot"><span class="tiny-dot amber"
-              aria-hidden="true"></span> Starting or stopping</span>
-        </div>
-      </section>
+        <app-dashboard-summary
+          [total]="store.total()"
+          [running]="store.running()"
+          [stopped]="store.stopped()"
+          [transitioning]="store.transitioning()" 
+        />
       }
 
       @if (view() === 'overview' || view() === 'instances') {
