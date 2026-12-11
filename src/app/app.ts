@@ -12,6 +12,7 @@ import {
 import { Ec2Instance, InstanceAction, PortalView } from './models/instance.model';
 import { InstanceStore } from './services/instance.store';
 import { BannerBarComponent } from './components/banner-bar/banner-bar.component';
+import { SidebarComponent } from './components/sidebar/sidebar.component';
 
 type Theme = 'light' | 'dark';
 type DisplayFilter = 'all' | 'running' | 'stopped' | 'transitioning';
@@ -21,7 +22,7 @@ interface ActionRequest { readonly instanceKey: string; readonly action: Instanc
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [BannerBarComponent, DatePipe],
+  imports: [BannerBarComponent, DatePipe, SidebarComponent],
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
