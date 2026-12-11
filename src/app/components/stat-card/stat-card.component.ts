@@ -1,18 +1,10 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
  * Visual treatment for a summary metric.
  * This is not an EC2 state or authorization rule.
  */
-export type StatCardVariant =
-  | 'all'
-  | 'running'
-  | 'stopped'
-  | 'transitioning';
+export type StatCardVariant = 'all' | 'running' | 'stopped' | 'transitioning';
 
 @Component({
   selector: 'app-stat-card',
@@ -30,4 +22,3 @@ export class StatCardComponent {
 
   readonly variant = input.required<StatCardVariant>();
 }
- 
