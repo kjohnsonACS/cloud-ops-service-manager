@@ -25,6 +25,7 @@ import {
   primaryInstanceAction,
 } from './models/instance-presentation';
 import { InstanceStore } from './services/instance.store';
+import { ActivityFeedComponent } from './components/activity-feed/activity-feed.component';
 
 type Theme = 'light' | 'dark';
 interface ActionRequest {
@@ -37,6 +38,7 @@ interface ActionRequest {
   standalone: true,
   imports: [
     DatePipe,
+    ActivityFeedComponent,
     BannerBarComponent,
     SidebarComponent,
     DashboardSummaryComponent,
