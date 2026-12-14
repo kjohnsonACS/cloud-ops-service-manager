@@ -198,21 +198,6 @@ h1 {
   min-width: 108px;
 }
 
-.activity-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.activity-heading p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
 .mono-sub {
   display: block;
   margin-top: 3px;
@@ -257,102 +242,6 @@ h1 {
   background: var(--warning-bg);
 }
 
-.activity-section {
-  margin-top: 30px;
-}
-
-.activity-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.text-action {
-  background: none;
-  border: none;
-  color: var(--accent);
-  min-height: 40px;
-  font-weight: 750;
-  font-size: 12px;
-}
-
-.text-action span {
-  margin-left: 6px;
-}
-
-.text-action:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.activity-row {
-  padding: 17px 22px;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  border-bottom: 1px solid var(--line);
-}
-
-.activity-row:last-child {
-  border-bottom: none;
-}
-
-.activity-icon {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.activity-icon svg {
-  width: 17px;
-  height: 17px;
-}
-
-.activity-description {
-  min-width: 0;
-  display: grid;
-  gap: 5px;
-}
-
-.activity-description strong {
-  font-size: 12px;
-  font-weight: 760;
-  overflow-wrap: anywhere;
-}
-
-.activity-description>span {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.activity-time {
-  margin-left: auto;
-  text-align: right;
-  display: grid;
-  gap: 5px;
-  white-space: nowrap;
-  font-size: 10.5px;
-}
-
-.activity-success {
-  color: var(--success);
-  font-weight: 800;
-}
-
-.activity-time time {
-  color: var(--quiet);
-}
-
-.activity-empty {
-  margin: 20px;
-  color: var(--muted);
-}
 
 .site-footer {
   display: flex;
@@ -637,32 +526,6 @@ h1 {
   .refresh-button svg {
     width: 19px;
     height: 19px;
-  }
-
-  .activity-section {
-    margin-top: 26px;
-  }
-
-  .activity-row {
-    padding: 14px;
-    gap: 9px;
-  }
-
-  .activity-icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  .activity-description strong {
-    font-size: 11px;
-  }
-
-  .activity-description>span {
-    font-size: 10px;
-  }
-
-  .activity-time {
-    font-size: 10px;
   }
 
   .site-footer span:last-child {
