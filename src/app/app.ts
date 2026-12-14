@@ -10,14 +10,23 @@ import {
   viewChild,
 } from '@angular/core';
 import { Ec2Instance, InstanceAction, PortalView } from './models/instance.model';
-import { InstanceStore } from './services/instance.store';
 import { BannerBarComponent } from './components/banner-bar/banner-bar.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { DashboardSummaryComponent } from './components/dashboard-summary/dashboard-summary.component';
+import { InstanceDirectoryComponent } from './components/instance-directory/instance-directory.component';
+import {
+  DEFAULT_INSTANCE_DIRECTORY_FILTERS,
+  InstanceDirectoryFilters,
+} from './models/instance-directory.model';
+import {
+  canPerformInstanceAction,
+  instanceActionLabel,
+  instanceStatusLabel,
+  primaryInstanceAction,
+} from './models/instance-presentation';
+import { InstanceStore } from './services/instance.store';
 
 type Theme = 'light' | 'dark';
-type DisplayFilter = 'all' | 'running' | 'stopped' | 'transitioning';
-type SortOrder = 'name' | 'state' | 'account';
 interface ActionRequest {
   readonly instanceKey: string;
   readonly action: InstanceAction;
@@ -26,7 +35,13 @@ interface ActionRequest {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [DatePipe, BannerBarComponent, DashboardSummaryComponent, SidebarComponent],
+  imports: [
+    DatePipe,
+    BannerBarComponent,
+    SidebarComponent,
+    DashboardSummaryComponent,
+    InstanceDirectoryComponent,
+  ],
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,10 +50,10 @@ export class App {
   readonly store = inject(InstanceStore);
   readonly theme = signal<Theme>(this.initialTheme());
   readonly view = signal<PortalView>('overview');
-  readonly filter = signal<DisplayFilter>('all');
-  readonly search = signal('');
-  readonly account = signal('all');
-  readonly sort = signal<SortOrder>('name');
+  // Persist directory filters when switching between Overview, Instances and Activity.
+  readonly directoryFilters = signal<InstanceDirectoryFilters>({
+    ...DEFAULT_INSTANCE_DIRECTORY_FILTERS,
+  });
   readonly announcement = signal('');
   readonly detailsKey = signal<string | null>(null);
   readonly actionRequest = signal<ActionRequest | null>(null);
@@ -48,44 +63,12 @@ export class App {
   private detailsTrigger: HTMLElement | null = null;
   private actionTrigger: HTMLElement | null = null;
 
-  readonly accounts = computed(() =>
-    [...new Set(this.store.instances().map((i) => i.accountName))].sort(),
-  );
   readonly selectedInstance = computed(
     () => this.store.instances().find((i) => i.key === this.detailsKey()) ?? null,
   );
   readonly requestedInstance = computed(
     () => this.store.instances().find((i) => i.key === this.actionRequest()?.instanceKey) ?? null,
   );
-  readonly filteredInstances = computed(() => {
-    const query = this.search().trim().toLowerCase();
-    const filter = this.filter();
-    const account = this.account();
-    return this.store
-      .instances()
-      .filter((i) => account === 'all' || i.accountName === account)
-      .filter(
-        (i) =>
-          filter === 'all' ||
-          (filter === 'transitioning'
-            ? i.state === 'pending' || i.state === 'stopping'
-            : i.state === filter),
-      )
-      .filter(
-        (i) =>
-          !query ||
-          [i.name, i.instanceId, i.accountName, i.region, i.owner].some((value) =>
-            value.toLowerCase().includes(query),
-          ),
-      )
-      .sort((a, b) => {
-        if (this.sort() === 'state')
-          return a.state.localeCompare(b.state) || a.name.localeCompare(b.name);
-        if (this.sort() === 'account')
-          return a.accountName.localeCompare(b.accountName) || a.name.localeCompare(b.name);
-        return a.name.localeCompare(b.name);
-      });
-  });
 
   constructor() {
     effect(() => {
@@ -113,54 +96,20 @@ export class App {
     requestAnimationFrame(() => document.getElementById('main-content')?.focus());
   }
 
-  updateSearch(event: Event): void {
-    this.search.set((event.target as HTMLInputElement).value);
-  }
-  updateAccount(event: Event): void {
-    this.account.set((event.target as HTMLSelectElement).value);
-  }
-  updateSort(event: Event): void {
-    this.sort.set((event.target as HTMLSelectElement).value as SortOrder);
-  }
-  setFilter(filter: DisplayFilter): void {
-    this.filter.set(filter);
-  }
-  resetFilters(): void {
-    this.search.set('');
-    this.account.set('all');
-    this.filter.set('all');
-    this.sort.set('name');
-  }
-
   statusLabel(state: Ec2Instance['state']): string {
-    return {
-      running: 'Running',
-      stopped: 'Stopped',
-      pending: 'Starting',
-      stopping: 'Stopping',
-      terminated: 'Terminated',
-      'shutting-down': 'Shutting Down',
-    }[state];
+    return instanceStatusLabel(state);
   }
 
   actionLabel(action: InstanceAction): string {
-    return { start: 'Start', stop: 'Stop', reboot: 'Reboot', terminate: 'Terminate' }[action];
+    return instanceActionLabel(action);
   }
 
   primaryAction(instance: Ec2Instance): InstanceAction | null {
-    if (instance.state === 'stopped' && instance.permittedActions.includes('start')) return 'start';
-    if (instance.state === 'running' && instance.permittedActions.includes('stop')) return 'stop';
-    return null;
+    return primaryInstanceAction(instance);
   }
 
   canPerform(instance: Ec2Instance, action: InstanceAction): boolean {
-    if (
-      this.store.busyKey() !== null ||
-      instance.protectedReason ||
-      !instance.permittedActions.includes(action)
-    )
-      return false;
-    return action === 'start' ? instance.state === 'stopped' : instance.state === 'running';
+    return canPerformInstanceAction(instance, action, this.store.busyKey() !== null);
   }
 
   openDetails(instance: Ec2Instance): void {
