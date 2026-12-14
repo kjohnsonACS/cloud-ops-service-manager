@@ -45,8 +45,8 @@
       }
 
       @if (view() === 'overview' || view() === 'activity') {
-        <app-activity-feed [events]="store.activity()" [mode]="view() === 'overview' ? 'preview' : 'full'"
-          (viewAllRequested)="setView('activity')" />
+      <app-activity-feed [events]="store.activity()" [mode]="view() === 'overview' ? 'preview' : 'full'"
+        (viewAllRequested)="setView('activity')" />
       }
       }
       <footer class="site-footer"><span>Northstar · EC2 Operations Portal concept</span><span>Illustrative data only ·
