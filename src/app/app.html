@@ -45,29 +45,8 @@
       }
 
       @if (view() === 'overview' || view() === 'activity') {
-      <section class="activity-section" aria-labelledby="activity-title">
-        <div class="activity-heading">
-          <div>
-            <h2 id="activity-title">Recent activity</h2>
-            <p>Illustrative action history. New demo operations appear here.</p>
-          </div>@if (view() === 'overview') { <button type="button" class="text-action"
-            (click)="setView('activity')">View all activity <span aria-hidden="true">→</span></button> }
-        </div>
-        <div class="activity-card">
-          @for (event of (view() === 'overview' ? store.activity().slice(0, 3) : store.activity()); track event.id) {
-          <div class="activity-row"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
-                <path d="M12 3v9" />
-                <path d="M7.5 5.5a9 9 0 1 0 9 0" />
-              </svg></span>
-            <div class="activity-description"><strong>{{ actionLabel(event.action) }} · {{ event.instanceName
-                }}</strong><span>{{ event.actor }} <span aria-hidden="true">·</span> {{ event.accountName }}</span>
-            </div>
-            <div class="activity-time"><span class="activity-success">{{ event.result }}</span><time
-                [attr.datetime]="event.occurredAt">{{ event.occurredAt | date:'MMM d, h:mm a' }}</time></div>
-          </div>
-          } @empty { <p class="activity-empty">No activity available.</p> }
-        </div>
-      </section>
+        <app-activity-feed [events]="store.activity()" [mode]="view() === 'overview' ? 'preview' : 'full'"
+          (viewAllRequested)="setView('activity')" />
       }
       }
       <footer class="site-footer"><span>Northstar · EC2 Operations Portal concept</span><span>Illustrative data only ·
