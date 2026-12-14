@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Ec2Instance, InstanceAction, PortalView } from '../../models/instance.model';
 import {
   DEFAULT_INSTANCE_DIRECTORY_FILTERS,
@@ -38,17 +32,17 @@ export class InstanceDirectoryComponent {
   readonly actionRequested = output<InstanceActionRequest>();
 
   readonly accounts = computed(() =>
-    [...new Set(this.instances().map(instance => instance.accountName))].sort(),
+    [...new Set(this.instances().map((instance) => instance.accountName))].sort(),
   );
 
   readonly counts = computed(() => {
     const instances = this.instances();
     return {
       all: instances.length,
-      running: instances.filter(instance => instance.state === 'running').length,
-      stopped: instances.filter(instance => instance.state === 'stopped').length,
-      transitioning: instances.filter(instance =>
-        instance.state === 'pending' || instance.state === 'stopping',
+      running: instances.filter((instance) => instance.state === 'running').length,
+      stopped: instances.filter((instance) => instance.state === 'stopped').length,
+      transitioning: instances.filter(
+        (instance) => instance.state === 'pending' || instance.state === 'stopping',
       ).length,
     };
   });
@@ -58,22 +52,29 @@ export class InstanceDirectoryComponent {
     const query = search.trim().toLowerCase();
 
     return this.instances()
-      .filter(instance => account === 'all' || instance.accountName === account)
-      .filter(instance => state === 'all' || (
-        state === 'transitioning'
-          ? instance.state === 'pending' || instance.state === 'stopping'
-          : instance.state === state
-      ))
-      .filter(instance => !query || [
-        instance.name,
-        instance.instanceId,
-        instance.accountName,
-        instance.region,
-        instance.owner,
-      ].some(value => value.toLowerCase().includes(query)))
+      .filter((instance) => account === 'all' || instance.accountName === account)
+      .filter(
+        (instance) =>
+          state === 'all' ||
+          (state === 'transitioning'
+            ? instance.state === 'pending' || instance.state === 'stopping'
+            : instance.state === state),
+      )
+      .filter(
+        (instance) =>
+          !query ||
+          [
+            instance.name,
+            instance.instanceId,
+            instance.accountName,
+            instance.region,
+            instance.owner,
+          ].some((value) => value.toLowerCase().includes(query)),
+      )
       .sort((a, b) => {
         if (sort === 'state') return a.state.localeCompare(b.state) || a.name.localeCompare(b.name);
-        if (sort === 'account') return a.accountName.localeCompare(b.accountName) || a.name.localeCompare(b.name);
+        if (sort === 'account')
+          return a.accountName.localeCompare(b.accountName) || a.name.localeCompare(b.name);
         return a.name.localeCompare(b.name);
       });
   });

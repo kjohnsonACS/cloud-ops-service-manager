@@ -1,0 +1,220 @@
+<section class="data-panel" aria-labelledby="instances-title">
+    <div class="panel-heading">
+        <div>
+            <h2 id="instances-title">{{ view() === 'overview' ? 'My instances' : 'Instance directory' }}</h2>
+            <p>View and manage your authorized compute resources</p>
+        </div>
+        <span class="results-count">{{ filteredInstances().length }} of {{ counts().all }} instances</span>
+    </div>
+
+    <div class="filters">
+        <div class="search-wrap">
+            <label class="sr-only" for="instance-search">
+                Search instances by name, ID, account, Region, or owner
+            </label>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4" />
+            </svg>
+            <input id="instance-search" type="search" autocomplete="off" placeholder="Search instances..."
+                [value]="filters().search" (input)="setSearch($event)" />
+        </div>
+        <div class="filter-actions">
+            <label class="sr-only" for="account-filter">Filter by account</label>
+            <select id="account-filter" [value]="filters().account" (change)="setAccount($event)">
+                <option value="all">All accounts</option>
+                @for (account of accounts(); track account) {
+                <option [value]="account">{{ account }}</option>
+                }
+            </select>
+
+            <label class="sr-only" for="sort-order">Sort instances</label>
+            <select id="sort-order" [value]="filters().sort" (change)="setSort($event)">
+                <option value="name">Sort: Name</option>
+                <option value="state">Sort: State</option>
+                <option value="account">Sort: Account</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="status-filter-group" role="group" aria-label="Filter by instance state">
+        <button type="button" [class.filter-active]="filters().state === 'all'"
+            [attr.aria-pressed]="filters().state === 'all'" (click)="setState('all')">
+            All <span>{{ counts().all }}</span>
+        </button>
+        <button type="button" [class.filter-active]="filters().state === 'running'"
+            [attr.aria-pressed]="filters().state === 'running'" (click)="setState('running')">
+            Running <span>{{ counts().running }}</span>
+        </button>
+        <button type="button" [class.filter-active]="filters().state === 'stopped'"
+            [attr.aria-pressed]="filters().state === 'stopped'" (click)="setState('stopped')">
+            Stopped <span>{{ counts().stopped }}</span>
+        </button>
+        <button type="button" [class.filter-active]="filters().state === 'transitioning'"
+            [attr.aria-pressed]="filters().state === 'transitioning'" (click)="setState('transitioning')">
+            In transition <span>{{ counts().transitioning }}</span>
+        </button>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {{ filteredInstances().length }} instances match the current filters.
+    </p>
+
+    @if (filteredInstances().length === 0) {
+    <div class="empty-state">
+        <span aria-hidden="true">⌕</span>
+        <h3>No matching instances</h3>
+        <p>Try another search term or clear your filters.</p>
+        <button type="button" class="button button-primary" (click)="resetFilters()">
+            Clear filters
+        </button>
+    </div>
+    } @else {
+    <div class="table-scroll">
+        <table class="instance-table">
+            <caption class="sr-only">
+                Accessible EC2 instances with account, state, schedule, next action, and available operations.
+            </caption>
+            <thead>
+                <tr>
+                    <th scope="col">Instance</th>
+                    <th scope="col">Account / Region</th>
+                    <th scope="col">State</th>
+                    <th scope="col">Schedule</th>
+                    <th scope="col">Next action</th>
+                    <th scope="col" class="actions-header">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (instance of filteredInstances(); track instance.key) {
+                <tr>
+                    <td>
+                        <div class="instance-identity">
+                            <span class="instance-glyph" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="4" y="5" width="16" height="6" rx="1.5" />
+                                    <rect x="4" y="14" width="16" height="6" rx="1.5" />
+                                    <path d="M8 8h.01M8 17h.01M13 8h4M13 17h4" />
+                                </svg>
+                            </span>
+                            <div>
+                                <button type="button" class="instance-name" (click)="detailsRequested.emit(instance)">
+                                    {{ instance.name }}
+                                </button>
+                                <span class="mono-sub">{{ instance.instanceId }}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="stacked"><strong>{{ instance.accountName }}</strong><span>{{ instance.region
+                                }}</span></div>
+                    </td>
+                    <td>
+                        <span class="state-pill" [class.is-running]="instance.state === 'running'"
+                            [class.is-stopped]="instance.state === 'stopped'"
+                            [class.is-transition]="instance.state === 'pending' || instance.state === 'stopping'">
+                            <span class="status-dot" aria-hidden="true"></span>{{ statusLabel(instance.state) }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="stacked">
+                            <strong>{{ instance.schedule?.description ?? 'Not scheduled' }}</strong>
+                            <span>{{ instance.schedule?.timezone ?? 'Manual control' }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="next-action">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 7v5l3 2" />
+                            </svg>
+                            <span>{{ instance.schedule?.nextAction ?? '—' }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="row-actions">
+                            @if (primaryAction(instance); as action) {
+                            <button type="button" class="button button-table"
+                                [attr.aria-label]="actionLabel(action) + ' ' + instance.name"
+                                [disabled]="!canPerform(instance, action)" (click)="requestAction(instance, action)">
+                                {{ actionLabel(action) }}
+                            </button>
+                            } @else if (instance.permittedActions.length === 0) {
+                            <span class="read-only-label">Read-only</span>
+                            } @else {
+                            <span class="read-only-label">Unavailable</span>
+                            }
+                            <button type="button" class="icon-button"
+                                [attr.aria-label]="'View details for ' + instance.name"
+                                (click)="detailsRequested.emit(instance)">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mobile-instances" aria-label="Instances">
+        @for (instance of filteredInstances(); track instance.key) {
+        <article class="instance-mobile-card" [attr.aria-label]="instance.name">
+            <div class="mobile-card-top">
+                <div>
+                    <button type="button" class="instance-name" (click)="detailsRequested.emit(instance)">
+                        {{ instance.name }}
+                    </button>
+                    <p class="mono-sub">{{ instance.instanceId }}</p>
+                </div>
+                <span class="state-pill" [class.is-running]="instance.state === 'running'"
+                    [class.is-stopped]="instance.state === 'stopped'"
+                    [class.is-transition]="instance.state === 'pending' || instance.state === 'stopping'">
+                    <span class="status-dot" aria-hidden="true"></span>{{ statusLabel(instance.state) }}
+                </span>
+            </div>
+            <dl class="mobile-meta">
+                <div>
+                    <dt>Account</dt>
+                    <dd>{{ instance.accountName }}</dd>
+                </div>
+                <div>
+                    <dt>Region</dt>
+                    <dd>{{ instance.region }}</dd>
+                </div>
+                <div>
+                    <dt>Schedule</dt>
+                    <dd>{{ instance.schedule?.description ?? 'Not scheduled' }}</dd>
+                </div>
+                <div>
+                    <dt>Next action</dt>
+                    <dd>{{ instance.schedule?.nextAction ?? '—' }}</dd>
+                </div>
+            </dl>
+            <div class="mobile-actions">
+                <button type="button" class="button button-quiet" (click)="detailsRequested.emit(instance)">
+                    View details
+                </button>
+                @if (primaryAction(instance); as action) {
+                <button type="button" class="button button-primary"
+                    [attr.aria-label]="actionLabel(action) + ' ' + instance.name"
+                    [disabled]="!canPerform(instance, action)" (click)="requestAction(instance, action)">
+                    {{ actionLabel(action) }}
+                </button>
+                } @else {
+                <span class="read-only-label">
+                    {{ instance.permittedActions.length === 0 ? 'View only' : 'Action unavailable' }}
+                </span>
+                }
+            </div>
+        </article>
+        }
+    </div>
+    }
+
+    <div class="panel-footer">
+        <span>Showing {{ filteredInstances().length }} resources · Mock entitlements only</span>
+        <span>State changes are simulated locally</span>
+    </div>
+</section>
