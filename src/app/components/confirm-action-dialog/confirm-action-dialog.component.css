@@ -1,0 +1,51 @@
+:host {
+    display: block;
+}
+
+.modal {
+    box-sizing: border-box;
+    width: min(94vw, 505px);
+    max-height: min(90dvh, 850px);
+
+    padding: 0;
+    overflow: auto;
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 22px 90px #0005;
+}
+
+.modal::backdrop {
+    background: rgba(10, 17, 32, .65);
+    backdrop-filter: blur(3px);
+}
+
+.modal-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 26px 26px 19px;
+    border-bottom: 1px solid var(--line);
+}
+
+.modal-body {
+    padding: 24px 26px;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding: 19px 26px;
+    border-top: 1px solid var(--line);
+
+    background: var(--surface-muted);
+}
