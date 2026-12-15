@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -38,7 +37,6 @@ interface ActionRequest {
   selector: 'app-root',
   standalone: true,
   imports: [
-    DatePipe,
     ActivityFeedComponent,
     BannerBarComponent,
     SidebarComponent,
