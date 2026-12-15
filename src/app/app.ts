@@ -26,6 +26,7 @@ import {
 } from './models/instance-presentation';
 import { InstanceStore } from './services/instance.store';
 import { ActivityFeedComponent } from './components/activity-feed/activity-feed.component';
+import { InstanceDetailsDialogComponent } from './components/instance-details-dialog/instance-details-dialog.component';
 
 type Theme = 'light' | 'dark';
 interface ActionRequest {
@@ -42,6 +43,7 @@ interface ActionRequest {
     BannerBarComponent,
     SidebarComponent,
     DashboardSummaryComponent,
+    InstanceDetailsDialogComponent,
     InstanceDirectoryComponent,
   ],
   templateUrl: './app.html',
