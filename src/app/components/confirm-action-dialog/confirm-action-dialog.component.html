@@ -1,0 +1,79 @@
+<dialog #confirmDialog class="modal modal-confirm" aria-labelledby="confirm-title" aria-describedby="confirm-message"
+    (close)="onClosed()">
+    @if (request(); as pending) {
+    @if (selectedInstance(); as inst) {
+    <div class="modal-heading">
+        <div>
+            <h2 id="confirm-title">
+                {{ actionLabel(pending.action) }} instance?
+            </h2>
+        </div>
+
+        <button type="button" class="icon-button modal-close" aria-label="Close confirmation" (click)="close()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="modal-body">
+        <p id="confirm-message" class="confirm-text">
+            You are about to
+            <strong>{{ pending.action }}</strong>
+            <strong>{{ inst.name }}</strong>
+            in
+            <strong>{{ inst.accountName }}</strong>
+            ({{ inst.region }}).
+        </p>
+
+        @if (inst.schedule) {
+        <p class="confirm-note">
+            This instance has a schedule:
+            {{ inst.schedule.description }}.
+
+            In a real system, an automated schedule might
+            subsequently change its state.
+        </p>
+        }
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="button button-quiet" (click)="close()">
+            Cancel
+        </button>
+
+        <button type="button" class="button button-primary" [disabled]="!canConfirm()" (click)="confirm()">
+            Confirm {{ actionLabel(pending.action) }}
+        </button>
+    </div>
+    } @else {
+    <!-- The instance was removed while the dialog was open. -->
+    <div class="modal-heading">
+        <h2 id="confirm-title">
+            Instance unavailable
+        </h2>
+
+        <button type="button" class="icon-button modal-close" aria-label="Close confirmation" (click)="close()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="modal-body">
+        <p id="confirm-message" class="confirm-text">
+            This instance is no longer in your available
+            instance list.
+
+            Close the dialog and refresh the directory.
+        </p>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="button button-quiet" (click)="close()">
+            Close
+        </button>
+    </div>
+    }
+    }
+</dialog>
