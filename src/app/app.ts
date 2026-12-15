@@ -15,6 +15,7 @@ import { InstanceDirectoryComponent } from './components/instance-directory/inst
 import { ActivityFeedComponent } from './components/activity-feed/activity-feed.component';
 import { InstanceDetailsDialogComponent } from './components/instance-details-dialog/instance-details-dialog.component';
 import { ConfirmActionDialogComponent } from './components/confirm-action-dialog/confirm-action-dialog.component';
+import { PageHeadingComponent } from './components/page-heading/page-heading.component';
 import {
   DEFAULT_INSTANCE_DIRECTORY_FILTERS,
   InstanceDirectoryFilters,
@@ -34,6 +35,7 @@ type Theme = 'light' | 'dark';
     DashboardSummaryComponent,
     InstanceDetailsDialogComponent,
     InstanceDirectoryComponent,
+    PageHeadingComponent,
     SidebarComponent,
   ],
   templateUrl: './app.html',
