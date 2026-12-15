@@ -1,8 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  computed,
   effect,
   inject,
   signal,
@@ -54,7 +52,6 @@ export class App {
 
   readonly detailsDialog = viewChild.required(InstanceDetailsDialogComponent);
   readonly confirmDialog = viewChild.required(ConfirmActionDialogComponent);
-  private actionTrigger: HTMLElement | null = null;
 
   constructor() {
     effect(() => {
@@ -96,21 +93,6 @@ export class App {
 
   openAction(instance: Ec2Instance, action: InstanceAction): void {
     this.confirmDialog().open(instance, action);
-  }
-
-  closeConfirm(): void {
-    this.confirmDialog().nativeElement.close();
-  }
-
-  onConfirmClosed(): void {
-    this.actionRequest.set(null);
-    this.restoreFocus(this.actionTrigger);
-    this.actionTrigger = null;
-  }
-
-  private restoreFocus(target: HTMLElement | null): void {
-    if (target?.isConnected) target.focus();
-    else document.getElementById('main-content')?.focus();
   }
 
   async confirmAction(request: InstanceActionRequest): Promise<void> {

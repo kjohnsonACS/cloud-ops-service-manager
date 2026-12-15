@@ -58,29 +58,8 @@
 <app-instance-details-dialog [instances]="store.instances()" [busy]="store.busyKey() !== null"
   (actionRequested)="openAction($event.instance, $event.action)" />
 
-<dialog #confirmDialog class="modal modal-confirm" (close)="onConfirmClosed()" aria-labelledby="confirm-title"
-  aria-describedby="confirm-message">
-  @if (actionRequest(); as request) {
-  @if (requestedInstance(); as inst) {
-  <div class="modal-heading">
-    <div>
-      <p class="eyebrow">CONFIRM DEMO OPERATION</p>
-      <h2 id="confirm-title">{{ actionLabel(request.action) }} instance?</h2>
-    </div><button type="button" class="icon-button modal-close" aria-label="Close confirmation"
-      (click)="closeConfirm()"><svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6 6l12 12M18 6 6 18" />
-      </svg></button>
-  </div>
-  <div class="modal-body">
-    <p id="confirm-message" class="confirm-text">You are about to <strong>{{ request.action }}</strong> <strong>{{
-        inst.name }}</strong> in <strong>{{ inst.accountName }}</strong> ({{ inst.region }}).</p>
-    <div class="callout-demo">This operation only changes in-memory mock data. No AWS account or EC2 resource will be
-      modified.</div>@if (inst.schedule) { <p class="confirm-note">This instance has a schedule: {{
-      inst.schedule.description }}. In a real system, an automated schedule might subsequently change its state.</p> }
-  </div>
-  <div class="modal-footer"><button type="button" class="button button-quiet"
-      (click)="closeConfirm()">Cancel</button><button type="button" class="button button-primary"
-      (click)="confirmAction()">Confirm {{ actionLabel(request.action) }}</button></div>
-  }
-  }
-</dialog>
+<app-confirm-action-dialog
+  [instances]="store.instances()"
+  [busy]="store.busyKey() !== null"
+  (confirmed)="confirmAction($event)"
+/>
