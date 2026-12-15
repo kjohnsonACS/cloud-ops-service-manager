@@ -25,10 +25,6 @@ import { InstanceDetailsDialogComponent } from './components/instance-details-di
 import { ConfirmActionDialogComponent } from './components/confirm-action-dialog/confirm-action-dialog.component';
 
 type Theme = 'light' | 'dark';
-interface ActionRequest {
-  readonly instanceKey: string;
-  readonly action: InstanceAction;
-}
 
 @Component({
   selector: 'app-root',
@@ -55,15 +51,10 @@ export class App {
     ...DEFAULT_INSTANCE_DIRECTORY_FILTERS,
   });
   readonly announcement = signal('');
-  readonly actionRequest = signal<ActionRequest | null>(null);
 
   readonly detailsDialog = viewChild.required(InstanceDetailsDialogComponent);
   readonly confirmDialog = viewChild.required(ConfirmActionDialogComponent);
   private actionTrigger: HTMLElement | null = null;
-
-  readonly requestedInstance = computed(
-    () => this.store.instances().find((i) => i.key === this.actionRequest()?.instanceKey) ?? null,
-  );
 
   constructor() {
     effect(() => {
