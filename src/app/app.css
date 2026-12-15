@@ -31,32 +31,6 @@ svg {
   outline: none;
 }
 
-.page-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  margin: 38px 0 28px;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--accent);
-  font-size: 10px;
-  font-weight: 840;
-  letter-spacing: 1.6px;
-  margin: 0 0 11px;
-}
-
-.eyebrow-line {
-  width: 14px;
-  height: 1px;
-  background: var(--accent);
-  opacity: .6;
-}
-
 h1,
 h2,
 h3,
@@ -70,47 +44,6 @@ h1 {
   letter-spacing: -.9px;
   margin-bottom: 11px;
   font-weight: 780;
-}
-
-.page-heading p {
-  font-size: 13.5px;
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.6;
-}
-
-.button {
-  min-height: 42px;
-  padding: 10px 15px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: 720;
-  line-height: 1.25;
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-
-.button svg {
-  width: 17px;
-  height: 17px;
-}
-
-.button-quiet {
-  color: var(--text);
-  border-color: var(--line);
-  background: var(--surface);
-}
-
-.button-quiet:hover:not(:disabled) {
-  background: var(--surface-hover);
-}
-
-.refresh-button {
-  min-width: 108px;
 }
 
 .site-footer {
@@ -180,53 +113,8 @@ h1 {
     padding: 18px 16px 15px;
   }
 
-  .demo-banner {
-    align-items: flex-start;
-    padding: 12px;
-  }
-
-  .demo-banner .demo-banner-pill {
-    display: none;
-  }
-
-  .demo-banner>svg {
-    margin-top: 2px;
-  }
-
-  .demo-banner>div {
-    display: block;
-    font-size: 11px;
-  }
-
-  .demo-banner strong {
-    display: block;
-    margin-bottom: 3px;
-  }
-
-  .page-heading {
-    align-items: flex-start;
-    margin: 29px 0 21px;
-  }
-
   h1 {
     font-size: 27px;
-  }
-
-  .page-heading p {
-    font-size: 12.5px;
-  }
-
-  .refresh-button {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    font-size: 0;
-    padding: 0;
-  }
-
-  .refresh-button svg {
-    width: 19px;
-    height: 19px;
   }
 
   .site-footer span:last-child {
