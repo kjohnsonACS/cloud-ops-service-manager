@@ -31,55 +31,6 @@ svg {
   outline: none;
 }
 
-.demo-banner {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 13px 17px;
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
-  border-radius: 11px;
-  color: var(--text);
-}
-
-.demo-banner>svg {
-  color: var(--accent);
-  width: 20px;
-  height: 20px;
-}
-
-.demo-banner>div {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 9px;
-  row-gap: 2px;
-  min-width: 0;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.demo-banner strong {
-  font-weight: 780;
-}
-
-.demo-banner span {
-  color: var(--muted);
-}
-
-.demo-banner .demo-banner-pill {
-  margin-left: auto;
-  flex: none;
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  background: var(--surface);
-  color: var(--accent);
-  padding: 5px 9px;
-  border-radius: 6px;
-  font-size: 10px;
-  letter-spacing: 1px;
-  font-weight: 850;
-  white-space: nowrap;
-}
-
 .page-heading {
   display: flex;
   justify-content: space-between;
