@@ -1,0 +1,26 @@
+<header class="page-heading">
+    <div class="heading-copy">
+        <div class="eyebrow">
+            COMPUTE MANAGEMENT
+
+            <span class="eyebrow-line" aria-hidden="true"></span>
+
+            EC2
+        </div>
+
+        <h1>{{ content().title }}</h1>
+
+        <p>{{ content().description }}</p>
+    </div>
+
+    <button type="button" class="button button-quiet refresh-button" aria-label="Refresh instance data"
+        [disabled]="refreshDisabled()" (click)="requestRefresh()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" />
+        </svg>
+
+        <span class="refresh-label">
+            Refresh
+        </span>
+    </button>
+</header>
