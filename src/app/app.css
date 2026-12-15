@@ -184,64 +184,9 @@ h1 {
   background: #3f36b1;
 }
 
-.button-warning {
-  background: var(--warning-bg);
-  border-color: var(--warning);
-  color: var(--warning);
-}
-
-.button-warning:hover:not(:disabled) {
-  filter: brightness(.95);
-}
-
 .refresh-button {
   min-width: 108px;
 }
-
-.mono-sub {
-  display: block;
-  margin-top: 3px;
-  font-size: 10px;
-  color: var(--quiet);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  overflow-wrap: anywhere;
-}
-
-.state-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  border-radius: 20px;
-  padding: 7px 10px;
-  background: var(--neutral-bg);
-  color: var(--neutral-fg);
-  font-size: 11px;
-  font-weight: 750;
-  white-space: nowrap;
-}
-
-.state-pill .status-dot {
-  width: 7px;
-  height: 7px;
-  background: currentColor;
-  border-radius: 50%;
-}
-
-.state-pill.is-running {
-  color: var(--success);
-  background: var(--success-bg);
-}
-
-.state-pill.is-stopped {
-  color: var(--neutral-fg);
-  background: var(--neutral-bg);
-}
-
-.state-pill.is-transition {
-  color: var(--warning);
-  background: var(--warning-bg);
-}
-
 
 .site-footer {
   display: flex;
@@ -341,90 +286,6 @@ h1 {
 
 .modal-body {
   padding: 24px 26px;
-}
-
-.modal-body h3 {
-  font-size: 13px;
-  margin: 24px 0 13px;
-}
-
-.details-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.health-chip {
-  padding: 7px 10px;
-  font-size: 11px;
-  background: var(--surface-muted);
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-}
-
-.details-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 19px 12px;
-  margin: 0;
-}
-
-.details-grid div {
-  min-width: 0;
-}
-
-.details-grid dt {
-  font-size: 10px;
-  color: var(--quiet);
-  margin-bottom: 6px;
-}
-
-.details-grid dd {
-  margin: 0;
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 690;
-  overflow-wrap: anywhere;
-}
-
-.schedule-box {
-  padding: 15px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-muted);
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.calendar-icon {
-  color: var(--accent);
-}
-
-.schedule-box>div {
-  display: grid;
-  gap: 6px;
-}
-
-.schedule-box strong {
-  font-size: 12px;
-}
-
-.schedule-box span:not(.calendar-icon) {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.callout-warning {
-  padding: 13px 15px;
-  border-radius: 9px;
-  background: var(--warning-bg);
-  color: var(--warning);
-  margin-top: 16px;
-  display: grid;
-  gap: 4px;
-  font-size: 12px;
 }
 
 .modal-footer {
@@ -540,9 +401,5 @@ h1 {
   .modal-footer {
     padding-left: 17px;
     padding-right: 17px;
-  }
-
-  .details-grid {
-    grid-template-columns: 1fr;
   }
 }
