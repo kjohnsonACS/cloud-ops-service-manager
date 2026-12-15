@@ -8,22 +8,8 @@
     <main id="main-content" class="main-content" tabindex="-1">
       <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ announcement() }}</p>
 
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">COMPUTE MANAGEMENT <span class="eyebrow-line"></span> EC2</div>
-          <h1>{{ view() === 'overview' ? 'Infrastructure overview' : view() === 'instances' ? 'Your instances' :
-            'Activity log' }}</h1>
-          <p>{{ view() === 'overview' ? 'Manage, monitor, and take action on the resources you can access.' : view() ===
-            'instances' ? 'Find and manage your accessible EC2 resources.' : 'A timeline of recent instance operations
-            in this demo.' }}</p>
-        </div>
-        <button type="button" class="button button-quiet refresh-button"
-          [disabled]="store.loading() || store.busyKey() !== null" (click)="refresh()">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" />
-          </svg> Refresh
-        </button>
-      </div>
+      <app-page-heading [view]="view()" [loading]="store.loading()" [busy]="store.busyKey() !== null"
+        (refreshRequested)="refresh()" />
 
       @if (store.error()) {
       <div class="error-message" role="alert"><strong>Operation error</strong> {{ store.error() }}</div>
