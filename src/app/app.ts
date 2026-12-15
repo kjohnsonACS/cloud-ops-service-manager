@@ -7,20 +7,20 @@ import {
   viewChild,
 } from '@angular/core';
 import { Ec2Instance, InstanceAction, PortalView } from './models/instance.model';
+import { InstanceActionRequest } from './models/instance-directory.model';
 import { BannerBarComponent } from './components/banner-bar/banner-bar.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { DashboardSummaryComponent } from './components/dashboard-summary/dashboard-summary.component';
 import { InstanceDirectoryComponent } from './components/instance-directory/instance-directory.component';
+import { ActivityFeedComponent } from './components/activity-feed/activity-feed.component';
+import { InstanceDetailsDialogComponent } from './components/instance-details-dialog/instance-details-dialog.component';
+import { ConfirmActionDialogComponent } from './components/confirm-action-dialog/confirm-action-dialog.component';
 import {
   DEFAULT_INSTANCE_DIRECTORY_FILTERS,
-  InstanceActionRequest,
   InstanceDirectoryFilters,
 } from './models/instance-directory.model';
 import { canPerformInstanceAction, instanceActionLabel } from './models/instance-presentation';
 import { InstanceStore } from './services/instance.store';
-import { ActivityFeedComponent } from './components/activity-feed/activity-feed.component';
-import { InstanceDetailsDialogComponent } from './components/instance-details-dialog/instance-details-dialog.component';
-import { ConfirmActionDialogComponent } from './components/confirm-action-dialog/confirm-action-dialog.component';
 
 type Theme = 'light' | 'dark';
 
@@ -31,10 +31,10 @@ type Theme = 'light' | 'dark';
     ActivityFeedComponent,
     BannerBarComponent,
     ConfirmActionDialogComponent,
-    SidebarComponent,
     DashboardSummaryComponent,
     InstanceDetailsDialogComponent,
     InstanceDirectoryComponent,
+    SidebarComponent,
   ],
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
@@ -95,26 +95,24 @@ export class App {
     this.confirmDialog().open(instance, action);
   }
 
+  /**
+   * The dialog owns selection, close, and focus restoration. App owns the
+   * operation and re-checks current instance permissions before execution.
+   */
   async confirmAction(request: InstanceActionRequest): Promise<void> {
     const instance = this.store.instances().find((item) => item.key === request.instance.key);
-
-    if (!instance || !this.canPerform(instance, request.action)) {
-      return;
-    }
+    if (!instance || !this.canPerform(instance, request.action)) return;
 
     this.announcement.set(
-      `${this.actionLabel(request.action)} requested for ` +
-        `${instance.name}. Demo operation in progress.`,
+      `${this.actionLabel(request.action)} requested for ${instance.name}. Demo operation in progress.`,
     );
 
     const success = await this.store.performAction(instance, request.action);
 
     this.announcement.set(
       success
-        ? `${this.actionLabel(request.action)} completed ` +
-            `for ${instance.name} in demo mode. ` +
-            `No AWS resources were changed.`
-        : `Demo operation failed for ${instance.name}. ` + `${this.store.error() ?? ''}`,
+        ? `${this.actionLabel(request.action)} completed for ${instance.name} in demo mode. No AWS resources were changed.`
+        : `Demo operation failed for ${instance.name}. ${this.store.error() ?? ''}`,
     );
   }
 

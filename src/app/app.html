@@ -58,8 +58,5 @@
 <app-instance-details-dialog [instances]="store.instances()" [busy]="store.busyKey() !== null"
   (actionRequested)="openAction($event.instance, $event.action)" />
 
-<app-confirm-action-dialog
-  [instances]="store.instances()"
-  [busy]="store.busyKey() !== null"
-  (confirmed)="confirmAction($event)"
-/>
+<app-confirm-action-dialog [instances]="store.instances()" [busy]="store.busyKey() !== null"
+  (confirmed)="confirmAction($event)" />
