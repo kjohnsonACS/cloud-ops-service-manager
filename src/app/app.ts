@@ -20,8 +20,6 @@ import {
 import {
   canPerformInstanceAction,
   instanceActionLabel,
-  instanceStatusLabel,
-  primaryInstanceAction,
 } from './models/instance-presentation';
 import { InstanceStore } from './services/instance.store';
 import { ActivityFeedComponent } from './components/activity-feed/activity-feed.component';
@@ -57,17 +55,12 @@ export class App {
     ...DEFAULT_INSTANCE_DIRECTORY_FILTERS,
   });
   readonly announcement = signal('');
-  readonly detailsKey = signal<string | null>(null);
   readonly actionRequest = signal<ActionRequest | null>(null);
 
-  readonly detailsDialog = viewChild.required<ElementRef<HTMLDialogElement>>('detailsDialog');
+  readonly detailsDialog = viewChild.required(InstanceDetailsDialogComponent);
   readonly confirmDialog = viewChild.required<ElementRef<HTMLDialogElement>>('confirmDialog');
-  private detailsTrigger: HTMLElement | null = null;
   private actionTrigger: HTMLElement | null = null;
 
-  readonly selectedInstance = computed(
-    () => this.store.instances().find((i) => i.key === this.detailsKey()) ?? null,
-  );
   readonly requestedInstance = computed(
     () => this.store.instances().find((i) => i.key === this.actionRequest()?.instanceKey) ?? null,
   );
@@ -98,16 +91,8 @@ export class App {
     requestAnimationFrame(() => document.getElementById('main-content')?.focus());
   }
 
-  statusLabel(state: Ec2Instance['state']): string {
-    return instanceStatusLabel(state);
-  }
-
   actionLabel(action: InstanceAction): string {
     return instanceActionLabel(action);
-  }
-
-  primaryAction(instance: Ec2Instance): InstanceAction | null {
-    return primaryInstanceAction(instance);
   }
 
   canPerform(instance: Ec2Instance, action: InstanceAction): boolean {
@@ -115,19 +100,7 @@ export class App {
   }
 
   openDetails(instance: Ec2Instance): void {
-    this.detailsTrigger =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    this.detailsKey.set(instance.key);
-    this.detailsDialog().nativeElement.showModal();
-  }
-
-  closeDetails(): void {
-    this.detailsDialog().nativeElement.close();
-  }
-  onDetailsClosed(): void {
-    this.detailsKey.set(null);
-    this.restoreFocus(this.detailsTrigger);
-    this.detailsTrigger = null;
+    this.detailsDialog().open(instance);
   }
 
   openAction(instance: Ec2Instance, action: InstanceAction): void {
@@ -143,6 +116,7 @@ export class App {
   closeConfirm(): void {
     this.confirmDialog().nativeElement.close();
   }
+
   onConfirmClosed(): void {
     this.actionRequest.set(null);
     this.restoreFocus(this.actionTrigger);
