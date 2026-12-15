@@ -15,12 +15,10 @@ import { DashboardSummaryComponent } from './components/dashboard-summary/dashbo
 import { InstanceDirectoryComponent } from './components/instance-directory/instance-directory.component';
 import {
   DEFAULT_INSTANCE_DIRECTORY_FILTERS,
+  InstanceActionRequest,
   InstanceDirectoryFilters,
 } from './models/instance-directory.model';
-import {
-  canPerformInstanceAction,
-  instanceActionLabel,
-} from './models/instance-presentation';
+import { canPerformInstanceAction, instanceActionLabel } from './models/instance-presentation';
 import { InstanceStore } from './services/instance.store';
 import { ActivityFeedComponent } from './components/activity-feed/activity-feed.component';
 import { InstanceDetailsDialogComponent } from './components/instance-details-dialog/instance-details-dialog.component';
@@ -60,7 +58,7 @@ export class App {
   readonly actionRequest = signal<ActionRequest | null>(null);
 
   readonly detailsDialog = viewChild.required(InstanceDetailsDialogComponent);
-  readonly confirmDialog = viewChild.required<ElementRef<HTMLDialogElement>>('confirmDialog');
+  readonly confirmDialog = viewChild.required(ConfirmActionDialogComponent);
   private actionTrigger: HTMLElement | null = null;
 
   readonly requestedInstance = computed(
@@ -106,13 +104,7 @@ export class App {
   }
 
   openAction(instance: Ec2Instance, action: InstanceAction): void {
-    if (!this.canPerform(instance, action)) return;
-    // A native confirmation dialog is placed above the details dialog when
-    // launched from it; closing returns focus to the originating action.
-    this.actionTrigger =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    this.actionRequest.set({ instanceKey: instance.key, action });
-    this.confirmDialog().nativeElement.showModal();
+    this.confirmDialog().open(instance, action);
   }
 
   closeConfirm(): void {
@@ -130,19 +122,26 @@ export class App {
     else document.getElementById('main-content')?.focus();
   }
 
-  async confirmAction(): Promise<void> {
-    const request = this.actionRequest();
-    const instance = this.requestedInstance();
-    if (!request || !instance || !this.canPerform(instance, request.action)) return;
-    this.closeConfirm();
+  async confirmAction(request: InstanceActionRequest): Promise<void> {
+    const instance = this.store.instances().find((item) => item.key === request.instance.key);
+
+    if (!instance || !this.canPerform(instance, request.action)) {
+      return;
+    }
+
     this.announcement.set(
-      `${this.actionLabel(request.action)} requested for ${instance.name}. Demo operation in progress.`,
+      `${this.actionLabel(request.action)} requested for ` +
+        `${instance.name}. Demo operation in progress.`,
     );
+
     const success = await this.store.performAction(instance, request.action);
+
     this.announcement.set(
       success
-        ? `${this.actionLabel(request.action)} completed for ${instance.name} in demo mode. No AWS resources were changed.`
-        : `Demo operation failed for ${instance.name}. ${this.store.error() ?? ''}`,
+        ? `${this.actionLabel(request.action)} completed ` +
+            `for ${instance.name} in demo mode. ` +
+            `No AWS resources were changed.`
+        : `Demo operation failed for ${instance.name}. ` + `${this.store.error() ?? ''}`,
     );
   }
 
