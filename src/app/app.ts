@@ -24,6 +24,7 @@ import {
 import { InstanceStore } from './services/instance.store';
 import { ActivityFeedComponent } from './components/activity-feed/activity-feed.component';
 import { InstanceDetailsDialogComponent } from './components/instance-details-dialog/instance-details-dialog.component';
+import { ConfirmActionDialogComponent } from './components/confirm-action-dialog/confirm-action-dialog.component';
 
 type Theme = 'light' | 'dark';
 interface ActionRequest {
@@ -37,6 +38,7 @@ interface ActionRequest {
   imports: [
     ActivityFeedComponent,
     BannerBarComponent,
+    ConfirmActionDialogComponent,
     SidebarComponent,
     DashboardSummaryComponent,
     InstanceDetailsDialogComponent,
