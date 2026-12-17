@@ -1,0 +1,11 @@
+<section class="stats-grid" aria-label="Instance summary">
+    <app-stat-card label="Accessible instances" [value]="total()" description="Across all permitted accounts"
+        variant="all" />
+
+    <app-stat-card label="Running" [value]="running()" description="Instances powered on" variant="running" />
+
+    <app-stat-card label="Stopped" [value]="stopped()" description="Instances powered off" variant="stopped" />
+
+    <app-stat-card label="In transition" [value]="transitioning()" description="Starting or stopping"
+        variant="transitioning" />
+</section>

@@ -1,0 +1,43 @@
+<div class="stat-card" [attr.data-variant]="variant()">
+    <div class="stat-top">
+        <span>{{ label() }}</span>
+
+        <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                @switch (variant()) {
+                @case ('all') {
+                <rect x="4" y="4" width="16" height="6" rx="1.6" />
+                <rect x="4" y="14" width="16" height="6" rx="1.6" />
+                <path d="M8 7h.01M8 17h.01" />
+                }
+
+                @case ('running') {
+                <path d="M12 3v9" />
+                <path d="M7.5 5.5a9 9 0 1 0 9 0" />
+                }
+
+                @case ('stopped') {
+                <rect x="5" y="5" width="14" height="14" rx="3" />
+                <path d="M9 9h6v6H9z" />
+                }
+
+                @case ('transitioning') {
+                <path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" />
+                }
+                }
+            </svg>
+        </span>
+    </div>
+
+    <div class="stat-number">
+        {{ value() }}
+    </div>
+
+    <div class="stat-foot">
+        @if (variant() !== 'all') {
+        <span class="tiny-dot" [attr.data-variant]="variant()" aria-hidden="true"></span>
+        }
+
+        <span>{{ description() }}</span>
+    </div>
+</div>

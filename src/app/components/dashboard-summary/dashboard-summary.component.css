@@ -1,0 +1,38 @@
+:host {
+    display: block;
+    min-width: 0;
+}
+
+/* Summary grid */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+/* Medium desktop */
+
+@media (max-width: 1330px) {
+    .stats-grid {
+        gap: 12px;
+    }
+}
+
+/* Tablet */
+
+@media (max-width: 1110px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    .stats-grid {
+        gap: 11px;
+        margin-bottom: 20px;
+    }
+}
