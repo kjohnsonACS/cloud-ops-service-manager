@@ -4,12 +4,6 @@ import { PortalView } from '../../models/instance.model';
 
 export type BannerTheme = 'light' | 'dark';
 
-/**
- * Presentational banner component.
- *
- * The parent controls the active view and theme.
- * This component displays those values and emits user actions.
- */
 @Component({
   selector: 'app-banner-bar',
   standalone: true,

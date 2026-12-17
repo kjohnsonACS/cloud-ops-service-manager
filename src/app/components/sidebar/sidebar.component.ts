@@ -2,13 +2,6 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 
 import { PortalView } from '../../models/instance.model';
 
-/**
- * Presentational navigation sidebar.
- *
- * App owns the active view and instance data.
- * This component emits navigation requests rather than
- * fetching data or changing application state itself.
- */
 @Component({
   selector: 'app-sidebar',
   standalone: true,
