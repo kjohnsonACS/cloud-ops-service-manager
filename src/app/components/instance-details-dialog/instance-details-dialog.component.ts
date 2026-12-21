@@ -16,17 +16,18 @@ import { Ec2Instance, InstanceAction } from '../../models/instance.model';
 
 import { InstanceActionRequest } from '../../models/instance-directory.model';
 
+import { InstanceStatusBadgeComponent } from '../instance-status-badge/instance-status-badge.component';
+
 import {
   canPerformInstanceAction,
   instanceActionLabel,
-  instanceStatusLabel,
   primaryInstanceAction,
 } from '../../models/instance-presentation';
 
 @Component({
   selector: 'app-instance-details-dialog',
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe, InstanceStatusBadgeComponent],
   templateUrl: './instance-details-dialog.component.html',
   styleUrl: './instance-details-dialog.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,7 +51,6 @@ export class InstanceDetailsDialogComponent {
     () => this.instances().find((instance) => instance.key === this.selectedKey()) ?? null,
   );
 
-  readonly statusLabel = instanceStatusLabel;
   readonly actionLabel = instanceActionLabel;
   readonly primaryAction = primaryInstanceAction;
 
