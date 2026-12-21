@@ -1,0 +1,10 @@
+<button type="button" class="button" [class.button-table]="
+    variant() === 'table'
+  " [class.button-primary]="
+    variant() === 'mobile' ||
+    variant() === 'details-primary'
+  " [class.button-warning]="
+    variant() === 'details-reboot'
+  " [attr.aria-label]="accessibleLabel()" [disabled]="!canPerform()" (click)="requestAction()">
+    {{ buttonText() }}
+</button>
