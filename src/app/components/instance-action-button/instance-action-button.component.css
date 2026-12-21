@@ -1,0 +1,80 @@
+:host {
+    display: inline-flex;
+    min-width: 0;
+    vertical-align: middle;
+}
+
+/* Mobile cards need the action to expand. */
+
+:host([data-variant='mobile']) {
+    flex: 1;
+}
+
+/* Base button */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 10px 15px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 720;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+/* Desktop table variant */
+
+.button-table {
+    min-height: 36px;
+    min-width: 65px;
+    padding: 8px 10px;
+
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--text);
+
+    font-size: 11px;
+}
+
+.button-table:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Mobile and primary Details variant */
+
+.button-primary {
+    background: #5144c8;
+    color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+    background: #3f36b1;
+}
+
+/* Reboot variant */
+
+.button-warning {
+    border-color: var(--warning);
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.button-warning:hover:not(:disabled) {
+    filter: brightness(.95);
+}
+
+/* Preserve mobile flex layout */
+
+:host([data-variant='mobile']) .button {
+    flex: 1;
+    width: 100%;
+}
