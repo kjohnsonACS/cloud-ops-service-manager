@@ -7,54 +7,9 @@
         <span class="results-count">{{ filteredInstances().length }} of {{ counts().all }} instances</span>
     </div>
 
-    <div class="filters">
-        <div class="search-wrap">
-            <label class="sr-only" for="instance-search">
-                Search instances by name, ID, account, Region, or owner
-            </label>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-4-4" />
-            </svg>
-            <input id="instance-search" type="search" autocomplete="off" placeholder="Search instances..."
-                [value]="filters().search" (input)="setSearch($event)" />
-        </div>
-        <div class="filter-actions">
-            <label class="sr-only" for="account-filter">Filter by account</label>
-            <select id="account-filter" [value]="filters().account" (change)="setAccount($event)">
-                <option value="all">All accounts</option>
-                @for (account of accounts(); track account) {
-                <option [value]="account">{{ account }}</option>
-                }
-            </select>
+    <app-instance-filters [filters]="filters()" [counts]="counts()" [accounts]="accounts()"
+        (filtersChange)="filtersChange.emit($event)"></app-instance-filters>
 
-            <label class="sr-only" for="sort-order">Sort instances</label>
-            <select id="sort-order" [value]="filters().sort" (change)="setSort($event)">
-                <option value="name">Sort: Name</option>
-                <option value="state">Sort: State</option>
-                <option value="account">Sort: Account</option>
-            </select>
-        </div>
-    </div>
-
-    <div class="status-filter-group" role="group" aria-label="Filter by instance state">
-        <button type="button" [class.filter-active]="filters().state === 'all'"
-            [attr.aria-pressed]="filters().state === 'all'" (click)="setState('all')">
-            All <span>{{ counts().all }}</span>
-        </button>
-        <button type="button" [class.filter-active]="filters().state === 'running'"
-            [attr.aria-pressed]="filters().state === 'running'" (click)="setState('running')">
-            Running <span>{{ counts().running }}</span>
-        </button>
-        <button type="button" [class.filter-active]="filters().state === 'stopped'"
-            [attr.aria-pressed]="filters().state === 'stopped'" (click)="setState('stopped')">
-            Stopped <span>{{ counts().stopped }}</span>
-        </button>
-        <button type="button" [class.filter-active]="filters().state === 'transitioning'"
-            [attr.aria-pressed]="filters().state === 'transitioning'" (click)="setState('transitioning')">
-            In transition <span>{{ counts().transitioning }}</span>
-        </button>
-    </div>
     <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {{ filteredInstances().length }} instances match the current filters.
     </p>
