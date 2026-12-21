@@ -1,12 +1,43 @@
+@if (auth.status() === 'checking') {
+<div class="auth-checking" role="status" aria-live="polite">
+  <span class="spinner" aria-hidden="true"></span>
+  Checking your session…
+</div>
+} @else if (!auth.isAuthenticated()) {
+<a class="skip-link" href="#auth-main">Skip to sign in</a>
+<app-auth-gateway [mode]="auth.mode" [theme]="theme()" [busy]="auth.status() === 'authenticating'"
+  [error]="auth.error()" (themeToggle)="toggleTheme()" (loginRequested)="login()"
+  (retryRequested)="initializeSession()" />
+} @else {
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="app-shell">
-  <app-sidebar [view]="view()" [instanceCount]="store.total()" (viewSelected)="setView($event)" />
+  <app-sidebar [userName]="auth.user()?.name ?? ''" [userInitials]="auth.user()?.initials ?? ''"
+    [accessLabel]="auth.user()?.accessLabel ?? ''"
+    [workspaceNote]="auth.mode === 'demo' ? 'Demonstration workspace' : 'Authorized workspace'" [view]="view()"
+    [instanceCount]="store.total()" (viewSelected)="setView($event)" />
 
   <div class="workspace">
-    <app-banner-bar [view]="view()" [theme]="theme()" (themeToggle)="toggleTheme()" />
+    <app-banner-bar [userName]="auth.user()?.name ?? ''" [userInitials]="auth.user()?.initials ?? ''"
+      [regionLabel]="auth.mode === 'demo' ? 'Multi-region demo' : 'Authorized regions'" (signOutRequested)="logout()"
+      [view]="view()" [theme]="theme()" (themeToggle)="toggleTheme()" />
 
     <main id="main-content" class="main-content" tabindex="-1">
+      @if (auth.mode === 'demo') {
+      <div class="demo-banner" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 10.5v5M12 7.5h.01" />
+        </svg>
+        <div><strong>Interactive demo environment</strong><span>All instances, permissions, schedules, and operations
+            are simulated. No AWS account is connected.</span></div>
+        <span class="demo-banner-pill">DEMO MODE</span>
+      </div>
+      }
       <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ announcement() }}</p>
+
+      @if (auth.error()) {
+      <div class="error-message" role="alert"><strong>Authentication error</strong> {{ auth.error() }}</div>
+      }
 
       <app-page-heading [view]="view()" [loading]="store.loading()" [busy]="store.busyKey() !== null"
         (refreshRequested)="refresh()" />
@@ -35,14 +66,19 @@
         (viewAllRequested)="setView('activity')" />
       }
       }
-      <footer class="site-footer"><span>Northstar · EC2 Operations Portal concept</span><span>Illustrative data only ·
-          No real authentication or IAM enforcement</span></footer>
+      <footer class="site-footer"><span>Northstar · EC2 Operations Portal</span><span>{{ auth.mode === 'demo' ?
+          'Illustrative data only · No real AWS operations' : 'Access controlled by your organization' }}</span>
+      </footer>
     </main>
   </div>
 </div>
 
+<!-- The details component owns the native dialog, selection, and focus return. -->
 <app-instance-details-dialog [instances]="store.instances()" [busy]="store.busyKey() !== null"
   (actionRequested)="openAction($event.instance, $event.action)" />
 
+<!-- The confirmation component manages selection, native modal, and focus. -->
 <app-confirm-action-dialog [instances]="store.instances()" [busy]="store.busyKey() !== null"
   (confirmed)="confirmAction($event)" />
+
+}
