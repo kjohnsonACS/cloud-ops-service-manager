@@ -13,10 +13,12 @@ import {
   instanceStatusLabel,
   primaryInstanceAction,
 } from '../../models/instance-presentation';
+import { InstanceFiltersComponent } from '../instance-filters/instance-filters.component';
 
 @Component({
   selector: 'app-instance-directory',
   standalone: true,
+  imports: [InstanceFiltersComponent],
   templateUrl: './instance-directory.component.html',
   styleUrl: './instance-directory.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -87,28 +89,8 @@ export class InstanceDirectoryComponent {
     return canPerformInstanceAction(instance, action, this.busyKey() !== null);
   }
 
-  setSearch(event: Event): void {
-    this.updateFilters({ search: (event.target as HTMLInputElement).value });
-  }
-
-  setAccount(event: Event): void {
-    this.updateFilters({ account: (event.target as HTMLSelectElement).value });
-  }
-
-  setSort(event: Event): void {
-    this.updateFilters({ sort: (event.target as HTMLSelectElement).value as DirectorySort });
-  }
-
-  setState(state: DirectoryStateFilter): void {
-    this.updateFilters({ state });
-  }
-
   resetFilters(): void {
     this.filtersChange.emit({ ...DEFAULT_INSTANCE_DIRECTORY_FILTERS });
-  }
-
-  private updateFilters(patch: Partial<InstanceDirectoryFilters>): void {
-    this.filtersChange.emit({ ...this.filters(), ...patch });
   }
 
   requestAction(instance: Ec2Instance, action: InstanceAction): void {
