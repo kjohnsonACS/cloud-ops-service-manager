@@ -1,0 +1,139 @@
+<div class="auth-layout">
+    <header class="auth-header">
+        <div class="brand" aria-label="Northstar EC2 Operations Portal">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32">
+                    <rect x="6" y="6" width="20" height="8" rx="2.5" />
+                    <rect x="6" y="18" width="20" height="8" rx="2.5" />
+                    <circle cx="11" cy="10" r="1.5" fill="currentColor" stroke="none" />
+                    <circle cx="11" cy="22" r="1.5" fill="currentColor" stroke="none" />
+                    <path d="M17 10h5M17 22h5" />
+                </svg>
+            </span>
+            <span class="brand-text"><strong>NORTHSTAR</strong><small>EC2 OPERATIONS</small></span>
+        </div>
+        <button class="theme-switch" type="button" (click)="themeToggle.emit()" [attr.aria-label]="themeToggleLabel()"
+            [attr.title]="themeToggleLabel()">
+            @if (theme() === 'light') {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 15.5A8 8 0 0 1 8.5 4 8.2 8.2 0 1 0 20 15.5Z" />
+            </svg>
+            } @else {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                    d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+            </svg>
+            }
+        </button>
+    </header>
+
+    <main id="auth-main" class="auth-main" tabindex="-1">
+        <section class="entry-panel" aria-labelledby="auth-title">
+            <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> WORKSPACE ACCESS</div>
+            <h1 id="auth-title">Your infrastructure.<br /><span>In your control.</span></h1>
+            <p class="lead">View permitted EC2 instances, understand their schedules, and take action—all from one clear
+                workspace.</p>
+
+            <div class="login-card">
+                <div class="login-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="5" y="10" width="14" height="11" rx="2" />
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+                    </svg>
+                </div>
+                <h2>Sign in to continue</h2>
+                <p>
+                    @if (mode() === 'demo') {
+                    Explore the interactive workspace using local demo access. No account or password is needed.
+                    } @else {
+                    Use your organization's secure sign-in to access your authorized resources.
+                    }
+                </p>
+
+                @if (error()) {
+                <div class="auth-alert" role="alert">
+                    <strong>Sign-in service unavailable</strong>
+                    <span>{{ error() }}</span>
+                    <button type="button" class="retry-link" (click)="retryRequested.emit()">Retry session
+                        check</button>
+                </div>
+                }
+
+                <button type="button" class="login-button" [disabled]="busy()" (click)="login()">
+                    <span>{{ busy() ? 'Connecting…' : loginLabel() }}</span>
+                    @if (busy()) {
+                    <span class="button-spinner" aria-hidden="true"></span>
+                    } @else {
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                    }
+                </button>
+                @if (busy()) { <p class="busy-caption" role="status" aria-live="polite">Connecting to authentication…
+                </p> }
+
+                <div class="login-footnote">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                        <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    <span>
+                        @if (mode() === 'demo') {
+                        Demo access is available only when running locally. No AWS resources will be changed.
+                        } @else {
+                        Access is verified by your organization. Actions are subject to server-side permissions.
+                        }
+                    </span>
+                </div>
+            </div>
+            <p class="bottom-note">Authorized access only · EC2 Operations Portal</p>
+        </section>
+
+        <aside class="illustration-panel" aria-label="Portal capabilities">
+            <div class="visual-glow" aria-hidden="true"></div>
+            <div class="graphic">
+                <div class="graphic-header"><span class="graphic-overline">NORTHSTAR / COMPUTE</span><span
+                        class="online-indicator" aria-hidden="true"></span></div>
+                <div class="graphic-title">A clearer view<br />of your compute.</div>
+                <div class="graphic-description">Discover. Understand. Control.</div>
+                <div class="diagram" aria-hidden="true">
+                    <span class="diagram-link link-left"></span><span class="diagram-link link-right"></span>
+                    <span class="diagram-node node-a"><svg viewBox="0 0 24 24">
+                            <rect x="4" y="5" width="16" height="6" rx="2" />
+                            <rect x="4" y="14" width="16" height="6" rx="2" />
+                            <path d="M8 8h.01M8 17h.01" />
+                        </svg></span>
+                    <span class="diagram-node node-b"><svg viewBox="0 0 24 24">
+                            <rect x="4" y="5" width="16" height="6" rx="2" />
+                            <rect x="4" y="14" width="16" height="6" rx="2" />
+                            <path d="M8 8h.01M8 17h.01" />
+                        </svg></span>
+                    <span class="diagram-center"><svg viewBox="0 0 32 32">
+                            <rect x="6" y="6" width="20" height="8" rx="2.5" />
+                            <rect x="6" y="18" width="20" height="8" rx="2.5" />
+                            <path d="M11 10h.01M11 22h.01" />
+                        </svg></span>
+                    <span class="diagram-caption caption-left">ACCOUNT A</span><span
+                        class="diagram-caption caption-right">ACCOUNT B</span>
+                </div>
+                <div class="capabilities">
+                    <div class="capability"><span class="cap-icon" aria-hidden="true">01</span>
+                        <div><strong>Unified visibility</strong><span>See accessible instances across accounts.</span>
+                        </div>
+                    </div>
+                    <div class="capability"><span class="cap-icon" aria-hidden="true">02</span>
+                        <div><strong>Intentional actions</strong><span>Start, stop, or reboot permitted
+                                resources.</span></div>
+                    </div>
+                    <div class="capability"><span class="cap-icon" aria-hidden="true">03</span>
+                        <div><strong>Schedule awareness</strong><span>See automation before making changes.</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="illustration-footer">Designed for authorized infrastructure operations</div>
+        </aside>
+    </main>
+    <footer class="auth-footer"><span>© Northstar · EC2 Operations Portal</span><span>Built for accessible, secure
+            workflows</span></footer>
+</div>
