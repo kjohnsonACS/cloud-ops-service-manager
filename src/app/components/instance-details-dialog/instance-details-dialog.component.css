@@ -213,25 +213,6 @@
     background: var(--surface-hover);
 }
 
-.button-primary {
-    background: #5144c8;
-    color: white;
-}
-
-.button-primary:hover:not(:disabled) {
-    background: #3f36b1;
-}
-
-.button-warning {
-    border-color: var(--warning);
-    background: var(--warning-bg);
-    color: var(--warning);
-}
-
-.button-warning:hover:not(:disabled) {
-    filter: brightness(.95);
-}
-
 .icon-button {
     display: inline-grid;
     flex: none;
