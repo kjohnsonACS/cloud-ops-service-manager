@@ -73,6 +73,7 @@ describe('InstanceTableComponent', () => {
     expect(rows[1].textContent).toContain('Beta Worker');
     expect(rows[2].textContent).toContain('Protected Prod');
     expect(root.querySelectorAll('th[scope="col"]')).toHaveLength(6);
+    expect(root.querySelectorAll('app-instance-action-button')).toHaveLength(2);
     expect(root.querySelector('.instance-table caption')?.textContent).toContain(
       'Accessible EC2 instances',
     );
@@ -89,6 +90,7 @@ describe('InstanceTableComponent', () => {
     expect(rows[0].textContent).toContain('America/New_York');
     expect(rows[0].textContent).toContain('Stop at 6 PM');
     expect(rows[0].querySelector('.state-pill')?.classList.contains('is-running')).toBe(true);
+    expect(rows[0].querySelectorAll('app-instance-status-badge')).toHaveLength(1);
     expect(rows[1].textContent).toContain('Not scheduled');
     expect(rows[1].textContent).toContain('Manual control');
     expect(rows[1].querySelector('.state-pill')?.classList.contains('is-stopped')).toBe(true);
@@ -141,9 +143,9 @@ describe('InstanceTableComponent', () => {
     );
     expect(button?.disabled).toBe(true);
 
-    // Also verify the method guards against programmatic/stale invocations.
-    fixture.componentInstance.requestAction(RUNNING, 'stop');
+    button?.click();
     expect(onAction).not.toHaveBeenCalled();
+    // Programmatic/stale input guards are covered by InstanceActionButtonComponent tests.
   });
 
   it('updates rows when its parent supplies a new array', async () => {
