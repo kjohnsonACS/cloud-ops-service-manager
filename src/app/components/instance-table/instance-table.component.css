@@ -166,41 +166,6 @@ svg {
     font-size: 10.5px;
 }
 
-.state-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    border-radius: 20px;
-    padding: 7px 10px;
-    background: var(--neutral-bg);
-    color: var(--neutral-fg);
-    font-size: 11px;
-    font-weight: 750;
-    white-space: nowrap;
-}
-
-.state-pill .status-dot {
-    width: 7px;
-    height: 7px;
-    background: currentColor;
-    border-radius: 50%;
-}
-
-.state-pill.is-running {
-    color: var(--success);
-    background: var(--success-bg);
-}
-
-.state-pill.is-stopped {
-    color: var(--neutral-fg);
-    background: var(--neutral-bg);
-}
-
-.state-pill.is-transition {
-    color: var(--warning);
-    background: var(--warning-bg);
-}
-
 .next-action {
     display: flex;
     align-items: center;
