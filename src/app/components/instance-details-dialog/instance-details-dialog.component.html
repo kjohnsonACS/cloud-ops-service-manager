@@ -112,10 +112,12 @@
         inst.state === 'running' &&
         inst.permittedActions.includes('reboot')
         ) {
-        <button type="button" class="button button-warning" [disabled]="!canPerform(inst, 'reboot')"
-            (click)="requestAction(inst, 'reboot')">
-            Reboot
-        </button>
+        <app-instance-action-button
+            [instance]="inst"
+            [action]="'reboot'"
+            [busy]="busy()"
+            (actionRequested)="actionRequested.emit($event)"
+        />
         }
     </div>
     }
