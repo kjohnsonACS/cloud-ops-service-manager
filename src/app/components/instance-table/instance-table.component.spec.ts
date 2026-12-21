@@ -1,7 +1,14 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { Ec2Instance } from '../../models/instance.model';
 import { InstanceTableComponent } from './instance-table.component';
+
+/** Flush signal-input updates through the component and its OnPush children. */
+async function render(fixture: ComponentFixture<InstanceTableComponent>): Promise<void> {
+  fixture.detectChanges();
+  await fixture.whenStable();
+  fixture.detectChanges();
+}
 
 const RUNNING: Ec2Instance = {
   key: '111111111111:us-east-1:i-alpha',
@@ -59,7 +66,7 @@ describe('InstanceTableComponent', () => {
 
     const fixture = TestBed.createComponent(InstanceTableComponent);
     fixture.componentRef.setInput('instances', instances);
-    await fixture.whenStable();
+    await render(fixture);
     return fixture;
   }
 
@@ -73,6 +80,7 @@ describe('InstanceTableComponent', () => {
     expect(rows[1].textContent).toContain('Beta Worker');
     expect(rows[2].textContent).toContain('Protected Prod');
     expect(root.querySelectorAll('th[scope="col"]')).toHaveLength(6);
+    expect(root.querySelectorAll('app-instance-action-button')).toHaveLength(2);
     expect(root.querySelector('.instance-table caption')?.textContent).toContain(
       'Accessible EC2 instances',
     );
@@ -89,6 +97,7 @@ describe('InstanceTableComponent', () => {
     expect(rows[0].textContent).toContain('America/New_York');
     expect(rows[0].textContent).toContain('Stop at 6 PM');
     expect(rows[0].querySelector('.state-pill')?.classList.contains('is-running')).toBe(true);
+    expect(rows[0].querySelectorAll('app-instance-status-badge')).toHaveLength(1);
     expect(rows[1].textContent).toContain('Not scheduled');
     expect(rows[1].textContent).toContain('Manual control');
     expect(rows[1].querySelector('.state-pill')?.classList.contains('is-stopped')).toBe(true);
@@ -113,8 +122,14 @@ describe('InstanceTableComponent', () => {
     fixture.componentInstance.actionRequested.subscribe(onAction);
     const root = fixture.nativeElement as HTMLElement;
 
-    root.querySelector<HTMLButtonElement>('[aria-label="Stop Alpha API"]')!.click();
-    root.querySelector<HTMLButtonElement>('[aria-label="Start Beta Worker"]')!.click();
+    root
+      .querySelector<HTMLButtonElement>('app-instance-action-button [aria-label="Stop Alpha API"]')!
+      .click();
+    root
+      .querySelector<HTMLButtonElement>(
+        'app-instance-action-button [aria-label="Start Beta Worker"]',
+      )!
+      .click();
 
     expect(onAction).toHaveBeenNthCalledWith(1, { instance: RUNNING, action: 'stop' });
     expect(onAction).toHaveBeenNthCalledWith(2, { instance: STOPPED, action: 'start' });
@@ -134,22 +149,22 @@ describe('InstanceTableComponent', () => {
     const onAction = vi.fn();
     fixture.componentInstance.actionRequested.subscribe(onAction);
     fixture.componentRef.setInput('busyKey', STOPPED.key);
-    await fixture.whenStable();
+    await render(fixture);
 
     const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
-      '[aria-label="Stop Alpha API"]',
+      'app-instance-action-button [aria-label="Stop Alpha API"]',
     );
     expect(button?.disabled).toBe(true);
 
-    // Also verify the method guards against programmatic/stale invocations.
-    fixture.componentInstance.requestAction(RUNNING, 'stop');
+    button?.click();
     expect(onAction).not.toHaveBeenCalled();
+    // Programmatic/stale input guards are covered by InstanceActionButtonComponent tests.
   });
 
   it('updates rows when its parent supplies a new array', async () => {
     const fixture = await create();
     fixture.componentRef.setInput('instances', [STOPPED]);
-    await fixture.whenStable();
+    await render(fixture);
     const root = fixture.nativeElement as HTMLElement;
 
     const rows = root.querySelectorAll<HTMLTableRowElement>('.instance-table tbody tr');

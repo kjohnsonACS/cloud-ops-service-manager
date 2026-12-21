@@ -94,11 +94,13 @@
                 <td>
                     <div class="row-actions">
                         @if (primaryAction(instance); as action) {
-                        <button type="button" class="button button-table" [attr.aria-label]="
-                    actionLabel(action) + ' ' + instance.name
-                  " [disabled]="!canPerform(instance, action)" (click)="requestAction(instance, action)">
-                            {{ actionLabel(action) }}
-                        </button>
+                        <app-instance-action-button
+                            [instance]="instance"
+                            [action]="action"
+                            [busy]="busyKey() !== null"
+                            variant="table"
+                            (actionRequested)="actionRequested.emit($event)"
+                        />
                         } @else if (
                         instance.permittedActions.length === 0
                         ) {

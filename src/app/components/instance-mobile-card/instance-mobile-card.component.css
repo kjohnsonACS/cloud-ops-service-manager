@@ -111,15 +111,6 @@
     background: var(--surface-hover);
 }
 
-.button-primary {
-    background: #5144c8;
-    color: white;
-}
-
-.button-primary:hover:not(:disabled) {
-    background: #3f36b1;
-}
-
 .read-only-label {
     color: var(--quiet);
     font-size: 11px;

@@ -6,16 +6,14 @@ import { InstanceActionRequest } from '../../models/instance-directory.model';
 
 import { InstanceStatusBadgeComponent } from '../instance-status-badge/instance-status-badge.component';
 
-import {
-  canPerformInstanceAction,
-  instanceActionLabel,
-  primaryInstanceAction,
-} from '../../models/instance-presentation';
+import { InstanceActionButtonComponent } from '../instance-action-button/instance-action-button.component';
+
+import { primaryInstanceAction } from '../../models/instance-presentation';
 
 @Component({
   selector: 'app-instance-table',
   standalone: true,
-  imports: [InstanceStatusBadgeComponent],
+  imports: [InstanceStatusBadgeComponent, InstanceActionButtonComponent],
   templateUrl: './instance-table.component.html',
   styleUrl: './instance-table.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,19 +27,5 @@ export class InstanceTableComponent {
 
   readonly actionRequested = output<InstanceActionRequest>();
 
-  readonly actionLabel = instanceActionLabel;
   readonly primaryAction = primaryInstanceAction;
-
-  canPerform(instance: Ec2Instance, action: InstanceAction): boolean {
-    return canPerformInstanceAction(instance, action, this.busyKey() !== null);
-  }
-
-  requestAction(instance: Ec2Instance, action: InstanceAction): void {
-    if (this.canPerform(instance, action)) {
-      this.actionRequested.emit({
-        instance,
-        action,
-      });
-    }
-  }
 }

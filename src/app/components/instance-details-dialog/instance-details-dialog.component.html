@@ -102,20 +102,24 @@
         </button>
 
         @if (primaryAction(inst); as action) {
-        <button type="button" class="button button-primary" [disabled]="!canPerform(inst, action)"
-            (click)="requestAction(inst, action)">
-            {{ actionLabel(action) }} instance
-        </button>
+        <app-instance-action-button
+            [instance]="inst"
+            [action]="action"
+            [busy]="busy()"
+            (actionRequested)="actionRequested.emit($event)"
+        />
         }
 
         @if (
         inst.state === 'running' &&
         inst.permittedActions.includes('reboot')
         ) {
-        <button type="button" class="button button-warning" [disabled]="!canPerform(inst, 'reboot')"
-            (click)="requestAction(inst, 'reboot')">
-            Reboot
-        </button>
+        <app-instance-action-button
+            [instance]="inst"
+            [action]="'reboot'"
+            [busy]="busy()"
+            (actionRequested)="actionRequested.emit($event)"
+        />
         }
     </div>
     }

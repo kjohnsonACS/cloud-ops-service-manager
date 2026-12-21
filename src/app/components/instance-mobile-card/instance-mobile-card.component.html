@@ -54,11 +54,12 @@
         </button>
 
         @if (primaryAction(instance()); as action) {
-        <button type="button" class="button button-primary" [attr.aria-label]="
-          actionLabel(action) + ' ' + instance().name
-        " [disabled]="!canPerform(action)" (click)="requestAction(action)">
-            {{ actionLabel(action) }}
-        </button>
+        <app-instance-action-button
+            [instance]="instance()"
+            [action]="action"
+            [busy]="busyKey() !== null"
+            (actionRequested)="actionRequested.emit($event)"
+        />
         } @else {
         <span class="read-only-label">
             {{
