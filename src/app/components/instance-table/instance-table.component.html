@@ -1,0 +1,135 @@
+<div class="table-scroll">
+    <table class="instance-table">
+        <caption class="sr-only">
+            Accessible EC2 instances with account, state,
+            schedule, next action, and available operations.
+        </caption>
+
+        <thead>
+            <tr>
+                <th scope="col">Instance</th>
+                <th scope="col">Account / Region</th>
+                <th scope="col">State</th>
+                <th scope="col">Schedule</th>
+                <th scope="col">Next action</th>
+                <th scope="col" class="actions-header">
+                    Actions
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (instance of instances(); track instance.key) {
+            <tr>
+                <!-- Instance identity -->
+                <td>
+                    <div class="instance-identity">
+                        <span class="instance-glyph" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="4" y="5" width="16" height="6" rx="1.5" />
+                                <rect x="4" y="14" width="16" height="6" rx="1.5" />
+                                <path d="M8 8h.01M8 17h.01M13 8h4M13 17h4" />
+                            </svg>
+                        </span>
+
+                        <div>
+                            <button type="button" class="instance-name" (click)="detailsRequested.emit(instance)">
+                                {{ instance.name }}
+                            </button>
+
+                            <span class="mono-sub">
+                                {{ instance.instanceId }}
+                            </span>
+                        </div>
+                    </div>
+                </td>
+
+                <!-- Account / Region -->
+                <td>
+                    <div class="stacked">
+                        <strong>{{ instance.accountName }}</strong>
+                        <span>{{ instance.region }}</span>
+                    </div>
+                </td>
+
+                <!-- Current state -->
+                <td>
+                    <span class="state-pill" [class.is-running]="instance.state === 'running'"
+                        [class.is-stopped]="instance.state === 'stopped'" [class.is-transition]="
+                instance.state === 'pending' ||
+                instance.state === 'stopping'
+              ">
+                        <span class="status-dot" aria-hidden="true"></span>
+
+                        {{ statusLabel(instance.state) }}
+                    </span>
+                </td>
+
+                <!-- Schedule -->
+                <td>
+                    <div class="stacked">
+                        <strong>
+                            {{
+                            instance.schedule?.description
+                            ?? 'Not scheduled'
+                            }}
+                        </strong>
+
+                        <span>
+                            {{
+                            instance.schedule?.timezone
+                            ?? 'Manual control'
+                            }}
+                        </span>
+                    </div>
+                </td>
+
+                <!-- Next scheduled action -->
+                <td>
+                    <div class="next-action">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                        </svg>
+
+                        <span>
+                            {{ instance.schedule?.nextAction ?? '—' }}
+                        </span>
+                    </div>
+                </td>
+
+                <!-- Available operations -->
+                <td>
+                    <div class="row-actions">
+                        @if (primaryAction(instance); as action) {
+                        <button type="button" class="button button-table" [attr.aria-label]="
+                    actionLabel(action) + ' ' + instance.name
+                  " [disabled]="!canPerform(instance, action)" (click)="requestAction(instance, action)">
+                            {{ actionLabel(action) }}
+                        </button>
+                        } @else if (
+                        instance.permittedActions.length === 0
+                        ) {
+                        <span class="read-only-label">
+                            Read-only
+                        </span>
+                        } @else {
+                        <span class="read-only-label">
+                            Unavailable
+                        </span>
+                        }
+
+                        <button type="button" class="icon-button" [attr.aria-label]="
+                  'View details for ' + instance.name
+                " (click)="detailsRequested.emit(instance)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m9 18 6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
