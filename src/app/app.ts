@@ -16,6 +16,7 @@ import { ActivityFeedComponent } from './components/activity-feed/activity-feed.
 import { InstanceDetailsDialogComponent } from './components/instance-details-dialog/instance-details-dialog.component';
 import { ConfirmActionDialogComponent } from './components/confirm-action-dialog/confirm-action-dialog.component';
 import { PageHeadingComponent } from './components/page-heading/page-heading.component';
+import { AuthGatewayComponent } from './components/auth-gateway/auth-gateway.component';
 import {
   DEFAULT_INSTANCE_DIRECTORY_FILTERS,
   InstanceDirectoryFilters,
@@ -23,7 +24,6 @@ import {
 import { canPerformInstanceAction, instanceActionLabel } from './models/instance-presentation';
 import { InstanceStore } from './services/instance.store';
 import { AuthService } from './auth/auth.service';
-import { AuthGatewayComponent } from './components/auth-gateway/auth-gateway.component';
 
 type Theme = 'light' | 'dark';
 
