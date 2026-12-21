@@ -30,55 +30,9 @@
 
     <div class="mobile-instances" aria-label="Instances">
         @for (instance of filteredInstances(); track instance.key) {
-        <article class="instance-mobile-card" [attr.aria-label]="instance.name">
-            <div class="mobile-card-top">
-                <div>
-                    <button type="button" class="instance-name" (click)="detailsRequested.emit(instance)">
-                        {{ instance.name }}
-                    </button>
-                    <p class="mono-sub">{{ instance.instanceId }}</p>
-                </div>
-                <span class="state-pill" [class.is-running]="instance.state === 'running'"
-                    [class.is-stopped]="instance.state === 'stopped'"
-                    [class.is-transition]="instance.state === 'pending' || instance.state === 'stopping'">
-                    <span class="status-dot" aria-hidden="true"></span>{{ statusLabel(instance.state) }}
-                </span>
-            </div>
-            <dl class="mobile-meta">
-                <div>
-                    <dt>Account</dt>
-                    <dd>{{ instance.accountName }}</dd>
-                </div>
-                <div>
-                    <dt>Region</dt>
-                    <dd>{{ instance.region }}</dd>
-                </div>
-                <div>
-                    <dt>Schedule</dt>
-                    <dd>{{ instance.schedule?.description ?? 'Not scheduled' }}</dd>
-                </div>
-                <div>
-                    <dt>Next action</dt>
-                    <dd>{{ instance.schedule?.nextAction ?? '—' }}</dd>
-                </div>
-            </dl>
-            <div class="mobile-actions">
-                <button type="button" class="button button-quiet" (click)="detailsRequested.emit(instance)">
-                    View details
-                </button>
-                @if (primaryAction(instance); as action) {
-                <button type="button" class="button button-primary"
-                    [attr.aria-label]="actionLabel(action) + ' ' + instance.name"
-                    [disabled]="!canPerform(instance, action)" (click)="requestAction(instance, action)">
-                    {{ actionLabel(action) }}
-                </button>
-                } @else {
-                <span class="read-only-label">
-                    {{ instance.permittedActions.length === 0 ? 'View only' : 'Action unavailable' }}
-                </span>
-                }
-            </div>
-        </article>
+        <app-instance-mobile-card [instance]="instance" [busyKey]="busyKey()"
+            (detailsRequested)="detailsRequested.emit($event)"
+            (actionRequested)="actionRequested.emit($event)"></app-instance-mobile-card>
         }
     </div>
     }

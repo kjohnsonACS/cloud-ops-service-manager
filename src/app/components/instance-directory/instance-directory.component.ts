@@ -13,11 +13,13 @@ import {
 } from '../../models/instance-presentation';
 import { InstanceFiltersComponent } from '../instance-filters/instance-filters.component';
 import { InstanceTableComponent } from '../instance-table/instance-table.component';
+import { InstanceMobileCardComponent } from '../instance-mobile-card/instance-mobile-card.component';
+
 
 @Component({
   selector: 'app-instance-directory',
   standalone: true,
-  imports: [InstanceFiltersComponent, InstanceTableComponent],
+  imports: [InstanceFiltersComponent, InstanceMobileCardComponent, InstanceTableComponent],
   templateUrl: './instance-directory.component.html',
   styleUrl: './instance-directory.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -79,10 +81,6 @@ export class InstanceDirectoryComponent {
         return a.name.localeCompare(b.name);
       });
   });
-
-  readonly statusLabel = instanceStatusLabel;
-  readonly actionLabel = instanceActionLabel;
-  readonly primaryAction = primaryInstanceAction;
 
   canPerform(instance: Ec2Instance, action: InstanceAction): boolean {
     return canPerformInstanceAction(instance, action, this.busyKey() !== null);
