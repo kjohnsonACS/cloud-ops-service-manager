@@ -49,44 +49,6 @@
     overflow-wrap: anywhere;
 }
 
-.state-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-
-    padding: 6px 8px;
-    border-radius: 20px;
-
-    background: var(--neutral-bg);
-    color: var(--neutral-fg);
-
-    font-size: 10px;
-    font-weight: 750;
-    white-space: nowrap;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: currentColor;
-}
-
-.state-pill.is-running {
-    color: var(--success);
-    background: var(--success-bg);
-}
-
-.state-pill.is-stopped {
-    color: var(--neutral-fg);
-    background: var(--neutral-bg);
-}
-
-.state-pill.is-transition {
-    color: var(--warning);
-    background: var(--warning-bg);
-}
-
 /* Metadata grid */
 
 .mobile-meta {
