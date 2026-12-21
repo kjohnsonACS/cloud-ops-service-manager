@@ -18,16 +18,15 @@ import { InstanceActionRequest } from '../../models/instance-directory.model';
 
 import { InstanceStatusBadgeComponent } from '../instance-status-badge/instance-status-badge.component';
 
-import {
-  canPerformInstanceAction,
-  instanceActionLabel,
-  primaryInstanceAction,
-} from '../../models/instance-presentation';
+import { InstanceActionButtonComponent } from '../instance-action-button/instance-action-button.component';
+
+import { primaryInstanceAction } from '../../models/instance-presentation';
+
 
 @Component({
   selector: 'app-instance-details-dialog',
   standalone: true,
-  imports: [DatePipe, InstanceStatusBadgeComponent],
+  imports: [DatePipe, InstanceStatusBadgeComponent, InstanceActionButtonComponent],
   templateUrl: './instance-details-dialog.component.html',
   styleUrl: './instance-details-dialog.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -51,7 +50,6 @@ export class InstanceDetailsDialogComponent {
     () => this.instances().find((instance) => instance.key === this.selectedKey()) ?? null,
   );
 
-  readonly actionLabel = instanceActionLabel;
   readonly primaryAction = primaryInstanceAction;
 
   /**
@@ -93,23 +91,6 @@ export class InstanceDetailsDialogComponent {
       target.focus();
     } else {
       document.getElementById('main-content')?.focus();
-    }
-  }
-
-  /**
-   * UI availability check only.
-   * Backend authorization remains mandatory.
-   */
-  canPerform(instance: Ec2Instance, action: InstanceAction): boolean {
-    return canPerformInstanceAction(instance, action, this.busy());
-  }
-
-  requestAction(instance: Ec2Instance, action: InstanceAction): void {
-    if (this.canPerform(instance, action)) {
-      this.actionRequested.emit({
-        instance,
-        action,
-      });
     }
   }
 }
