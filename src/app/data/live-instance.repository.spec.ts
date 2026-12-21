@@ -25,10 +25,10 @@ describe('LiveInstanceRepository', () => {
     const fetchMock = vi.fn().mockResolvedValue({
       status: 200,
       ok: true,
-      json: async () => ({ instances: [], activity: [] }),
+      json: async () => ({ instances: [], activityEvents: [] }),
     });
     vi.stubGlobal('fetch', fetchMock);
-    expect(await create().getDashboardData()).toEqual({ instances: [], activity: [] });
+    expect(await create().getDashboardData()).toEqual({ instances: [], activityEvents: [] });
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/dashboard',
       expect.objectContaining({ credentials: 'include' }),
