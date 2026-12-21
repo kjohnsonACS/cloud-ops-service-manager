@@ -1,0 +1,5 @@
+<span class="state-pill" [class.is-running]="state() === 'running'" [class.is-stopped]="state() === 'stopped'"
+    [class.is-transition]="state() === 'pending' || state() === 'stopping'" [class.is-compact]="size() === 'compact'">
+    <span class="status-dot" aria-hidden="true"></span>
+    {{ label() }}
+</span>
