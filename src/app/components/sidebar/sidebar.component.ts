@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-
 import { PortalView } from '../../models/instance.model';
 
 @Component({
@@ -11,15 +10,14 @@ import { PortalView } from '../../models/instance.model';
 })
 export class SidebarComponent {
   readonly view = input.required<PortalView>();
-
   readonly instanceCount = input.required<number>();
 
-  // [TODO: Keenan]
-  // Replace these inputs with authenticated user data later.
-  // They do NOT enforce AWS permissions.
+  // DEMO ONLY: Replace these inputs with trusted authenticated user data later.
+  // Displaying this label/identity does NOT enforce any AWS permission.
   readonly userName = input('Demo user');
   readonly userInitials = input('DU');
   readonly accessLabel = input('Illustrative access');
+  readonly workspaceNote = input('Demonstration workspace');
 
   readonly viewSelected = output<PortalView>();
 
