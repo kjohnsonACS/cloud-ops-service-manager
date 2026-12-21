@@ -19,7 +19,7 @@ describe('AuthGatewayComponent', () => {
     expect(root.querySelector('main#auth-main')).not.toBeNull();
     expect(root.querySelector('h1')?.textContent).toContain('Your infrastructure.');
     expect(root.querySelector<HTMLButtonElement>('.login-button')?.textContent).toContain(
-      'Login to demo',
+      'Login',
     );
     expect(root.querySelectorAll('input[type=password]')).toHaveLength(0);
   });

@@ -1,6 +1,6 @@
 <div class="auth-layout">
     <header class="auth-header">
-        <div class="brand" aria-label="Northstar EC2 Operations Portal">
+        <div class="brand" aria-label="Cloud Ops Self-Service Manager">
             <span class="brand-mark" aria-hidden="true">
                 <svg viewBox="0 0 32 32">
                     <rect x="6" y="6" width="20" height="8" rx="2.5" />
@@ -10,7 +10,7 @@
                     <path d="M17 10h5M17 22h5" />
                 </svg>
             </span>
-            <span class="brand-text"><strong>NORTHSTAR</strong><small>EC2 OPERATIONS</small></span>
+            <span class="brand-text"><strong>Cloud Ops</strong><small>Self-Service Manager</small></span>
         </div>
         <button class="theme-switch" type="button" (click)="themeToggle.emit()" [attr.aria-label]="themeToggleLabel()"
             [attr.title]="themeToggleLabel()">
@@ -45,7 +45,7 @@
                 <h2>Sign in to continue</h2>
                 <p>
                     @if (mode() === 'demo') {
-                    Explore the interactive workspace using local demo access. No account or password is needed.
+                    Explore the interactive workspace.
                     } @else {
                     Use your organization's secure sign-in to access your authorized resources.
                     }
@@ -72,28 +72,14 @@
                 </button>
                 @if (busy()) { <p class="busy-caption" role="status" aria-live="polite">Connecting to authentication…
                 </p> }
-
-                <div class="login-footnote">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
-                        <path d="m9 12 2 2 4-4" />
-                    </svg>
-                    <span>
-                        @if (mode() === 'demo') {
-                        Demo access is available only when running locally. No AWS resources will be changed.
-                        } @else {
-                        Access is verified by your organization. Actions are subject to server-side permissions.
-                        }
-                    </span>
-                </div>
             </div>
-            <p class="bottom-note">Authorized access only · EC2 Operations Portal</p>
+            <p class="bottom-note">Authorized access only · Cloud Ops Self-Service Manager</p>
         </section>
 
         <aside class="illustration-panel" aria-label="Portal capabilities">
             <div class="visual-glow" aria-hidden="true"></div>
             <div class="graphic">
-                <div class="graphic-header"><span class="graphic-overline">NORTHSTAR / COMPUTE</span><span
+                <div class="graphic-header"><span class="graphic-overline">COMPUTE</span><span
                         class="online-indicator" aria-hidden="true"></span></div>
                 <div class="graphic-title">A clearer view<br />of your compute.</div>
                 <div class="graphic-description">Discover. Understand. Control.</div>
@@ -131,9 +117,6 @@
                     </div>
                 </div>
             </div>
-            <div class="illustration-footer">Designed for authorized infrastructure operations</div>
         </aside>
     </main>
-    <footer class="auth-footer"><span>© Northstar · EC2 Operations Portal</span><span>Built for accessible, secure
-            workflows</span></footer>
 </div>

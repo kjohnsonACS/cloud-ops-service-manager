@@ -22,7 +22,7 @@ export class AuthGatewayComponent {
     this.theme() === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
   );
   readonly loginLabel = computed(() =>
-    this.mode() === 'demo' ? 'Login to demo' : 'Login with single sign-on',
+    this.mode() === 'demo' ? 'Login' : 'Login with single sign-on',
   );
 
   login(): void {
