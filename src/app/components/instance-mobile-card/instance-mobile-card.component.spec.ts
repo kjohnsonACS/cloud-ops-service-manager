@@ -1,8 +1,16 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Ec2Instance } from '../../models/instance.model';
 import { InstanceMobileCardComponent } from './instance-mobile-card.component';
+
+// Test fixtures only — independent of the demo repository.
+/** Flush signal-input updates through the component and its OnPush children. */
+async function render(fixture: ComponentFixture<InstanceMobileCardComponent>): Promise<void> {
+  fixture.detectChanges();
+  await fixture.whenStable();
+  fixture.detectChanges();
+}
 
 const RUNNING: Ec2Instance = {
   key: '111111111111:us-east-1:i-alpha',
@@ -60,7 +68,7 @@ describe('InstanceMobileCardComponent', () => {
 
     const fixture = TestBed.createComponent(InstanceMobileCardComponent);
     fixture.componentRef.setInput('instance', instance);
-    await fixture.whenStable();
+    await render(fixture);
     return fixture;
   }
 
@@ -72,6 +80,7 @@ describe('InstanceMobileCardComponent', () => {
     expect(root.querySelector('.instance-name')?.textContent?.trim()).toBe('Alpha API');
     expect(root.querySelector('.mono-sub')?.textContent?.trim()).toBe('i-alpha');
     expect(root.querySelector('.state-pill')?.textContent).toContain('Running');
+    expect(root.querySelectorAll('app-instance-action-button')).toHaveLength(1);
     expect(root.querySelector('.state-pill')?.classList.contains('is-running')).toBe(true);
     expect(root.querySelector('.mobile-meta')?.textContent).toContain('Research Dev');
     expect(root.querySelector('.mobile-meta')?.textContent).toContain('us-east-1');
@@ -88,7 +97,9 @@ describe('InstanceMobileCardComponent', () => {
     expect(root.querySelector('.mobile-meta')?.textContent).toContain('Not scheduled');
     expect(root.querySelector('.mobile-meta')?.textContent).toContain('—');
     expect(
-      root.querySelector<HTMLButtonElement>('[aria-label="Start Beta Worker"]'),
+      root.querySelector<HTMLButtonElement>(
+        'app-instance-action-button [aria-label="Start Beta Worker"]',
+      ),
     ).not.toBeNull();
   });
 
@@ -112,13 +123,19 @@ describe('InstanceMobileCardComponent', () => {
     fixture.componentInstance.actionRequested.subscribe(onAction);
     let root = fixture.nativeElement as HTMLElement;
 
-    root.querySelector<HTMLButtonElement>('[aria-label="Stop Alpha API"]')!.click();
+    root
+      .querySelector<HTMLButtonElement>('app-instance-action-button [aria-label="Stop Alpha API"]')!
+      .click();
     expect(onAction).toHaveBeenLastCalledWith({ instance: RUNNING, action: 'stop' });
 
     fixture.componentRef.setInput('instance', STOPPED);
-    await fixture.whenStable();
+    await render(fixture);
     root = fixture.nativeElement as HTMLElement;
-    root.querySelector<HTMLButtonElement>('[aria-label="Start Beta Worker"]')!.click();
+    root
+      .querySelector<HTMLButtonElement>(
+        'app-instance-action-button [aria-label="Start Beta Worker"]',
+      )!
+      .click();
 
     expect(onAction).toHaveBeenLastCalledWith({ instance: STOPPED, action: 'start' });
     expect(onAction).toHaveBeenCalledTimes(2);
@@ -146,13 +163,14 @@ describe('InstanceMobileCardComponent', () => {
     const onAction = vi.fn();
     fixture.componentInstance.actionRequested.subscribe(onAction);
     fixture.componentRef.setInput('busyKey', STOPPED.key);
-    await fixture.whenStable();
+    await render(fixture);
 
     const root = fixture.nativeElement as HTMLElement;
-    const stop = root.querySelector<HTMLButtonElement>('[aria-label="Stop Alpha API"]');
+    const stop = root.querySelector<HTMLButtonElement>(
+      'app-instance-action-button [aria-label="Stop Alpha API"]',
+    );
     expect(stop?.disabled).toBe(true);
     stop?.click();
-    fixture.componentInstance.requestAction('stop');
     expect(onAction).not.toHaveBeenCalled();
   });
 
@@ -165,17 +183,21 @@ describe('InstanceMobileCardComponent', () => {
     fixture.componentInstance.actionRequested.subscribe(onAction);
     const root = fixture.nativeElement as HTMLElement;
 
-    expect(root.querySelector<HTMLButtonElement>('[aria-label="Stop Alpha API"]')?.disabled).toBe(
-      true,
-    );
-    fixture.componentInstance.requestAction('stop');
+    expect(
+      root.querySelector<HTMLButtonElement>(
+        'app-instance-action-button [aria-label="Stop Alpha API"]',
+      )?.disabled,
+    ).toBe(true);
+    root
+      .querySelector<HTMLButtonElement>('app-instance-action-button [aria-label="Stop Alpha API"]')
+      ?.click();
     expect(onAction).not.toHaveBeenCalled();
   });
 
   it('updates when its parent supplies a different instance', async () => {
     const fixture = await create();
     fixture.componentRef.setInput('instance', STOPPED);
-    await fixture.whenStable();
+    await render(fixture);
     const root = fixture.nativeElement as HTMLElement;
 
     expect(root.querySelector('.instance-name')?.textContent).toContain('Beta Worker');

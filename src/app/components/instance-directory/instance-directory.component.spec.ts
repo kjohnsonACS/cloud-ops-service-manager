@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { Ec2Instance } from '../../models/instance.model';
 import {
@@ -6,6 +6,14 @@ import {
   InstanceDirectoryFilters,
 } from '../../models/instance-directory.model';
 import { InstanceDirectoryComponent } from './instance-directory.component';
+
+// TEST ONLY — these fixtures are not imported from the application demo repository.
+/** Flush signal-input updates through the component and its OnPush children. */
+async function render(fixture: ComponentFixture<InstanceDirectoryComponent>): Promise<void> {
+  fixture.detectChanges();
+  await fixture.whenStable();
+  fixture.detectChanges();
+}
 
 const INSTANCES: ReadonlyArray<Ec2Instance> = [
   {
@@ -68,7 +76,7 @@ describe('InstanceDirectoryComponent', () => {
     fixture.componentRef.setInput('instances', INSTANCES);
     fixture.componentRef.setInput('view', 'instances');
     fixture.componentRef.setInput('filters', filters);
-    await fixture.whenStable();
+    await render(fixture);
     return fixture;
   }
 
@@ -116,7 +124,7 @@ describe('InstanceDirectoryComponent', () => {
       state: 'all',
       sort: 'name',
     });
-    await fixture.whenStable();
+    await render(fixture);
     names = fixture.componentInstance.filteredInstances().map((instance) => instance.name);
     expect(names).toEqual(['Beta Worker']);
 
@@ -124,7 +132,7 @@ describe('InstanceDirectoryComponent', () => {
       ...DEFAULT_INSTANCE_DIRECTORY_FILTERS,
       sort: 'account',
     });
-    await fixture.whenStable();
+    await render(fixture);
     names = fixture.componentInstance.filteredInstances().map((instance) => instance.name);
     expect(names).toEqual(['Beta Worker', 'Alpha API', 'Gamma Production']);
   });
@@ -137,7 +145,9 @@ describe('InstanceDirectoryComponent', () => {
     fixture.componentInstance.detailsRequested.subscribe(onDetails);
 
     const root = fixture.nativeElement as HTMLElement;
-    const stop = root.querySelector<HTMLButtonElement>('[aria-label="Stop Alpha API"]');
+    const stop = root.querySelector<HTMLButtonElement>(
+      'app-instance-table app-instance-action-button [aria-label="Stop Alpha API"]',
+    );
     expect(stop).not.toBeNull();
     stop!.click();
     expect(onAction).toHaveBeenCalledWith({ instance: INSTANCES[0], action: 'stop' });
@@ -150,12 +160,36 @@ describe('InstanceDirectoryComponent', () => {
     expect(onDetails).toHaveBeenCalledWith(INSTANCES[0]);
   });
 
+  it('forwards details and action events from mobile cards', async () => {
+    const fixture = await create();
+    const onAction = vi.fn();
+    const onDetails = vi.fn();
+    fixture.componentInstance.actionRequested.subscribe(onAction);
+    fixture.componentInstance.detailsRequested.subscribe(onDetails);
+
+    const root = fixture.nativeElement as HTMLElement;
+    const card = root.querySelector<HTMLElement>('app-instance-mobile-card');
+    expect(card).not.toBeNull();
+    card!.querySelector<HTMLButtonElement>('.instance-name')!.click();
+    card!
+      .querySelector<HTMLButtonElement>('app-instance-action-button [aria-label="Stop Alpha API"]')!
+      .click();
+
+    expect(onDetails).toHaveBeenCalledWith(INSTANCES[0]);
+    expect(onAction).toHaveBeenCalledWith({
+      instance: INSTANCES[0],
+      action: 'stop',
+    });
+  });
+
   it('disables instance actions while any operation is busy', async () => {
     const fixture = await create();
     fixture.componentRef.setInput('busyKey', INSTANCES[1].key);
-    await fixture.whenStable();
+    await render(fixture);
     const root = fixture.nativeElement as HTMLElement;
-    const stop = root.querySelector<HTMLButtonElement>('[aria-label="Stop Alpha API"]');
+    const stop = root.querySelector<HTMLButtonElement>(
+      'app-instance-table app-instance-action-button [aria-label="Stop Alpha API"]',
+    );
     expect(stop?.disabled).toBe(true);
   });
 

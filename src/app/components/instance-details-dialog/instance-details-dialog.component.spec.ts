@@ -1,7 +1,14 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { Ec2Instance } from '../../models/instance.model';
 import { InstanceDetailsDialogComponent } from './instance-details-dialog.component';
+
+/** Flush signal-input updates through the component and its OnPush children. */
+async function render(fixture: ComponentFixture<InstanceDetailsDialogComponent>): Promise<void> {
+  fixture.detectChanges();
+  await fixture.whenStable();
+  fixture.detectChanges();
+}
 
 const RUNNING: Ec2Instance = {
   key: '111111111111/us-east-1/i-11111111111111111',
@@ -41,7 +48,7 @@ describe('InstanceDetailsDialogComponent', () => {
 
     const fixture = TestBed.createComponent(InstanceDetailsDialogComponent);
     fixture.componentRef.setInput('instances', instances);
-    await fixture.whenStable();
+    await render(fixture);
 
     const dialog = (fixture.nativeElement as HTMLElement).querySelector<HTMLDialogElement>(
       'dialog',
@@ -60,7 +67,7 @@ describe('InstanceDetailsDialogComponent', () => {
   it('renders resource, health, and schedule details after opening', async () => {
     const { fixture, dialog } = await create();
     fixture.componentInstance.open(RUNNING);
-    await fixture.whenStable();
+    await render(fixture);
 
     const root = fixture.nativeElement as HTMLElement;
     expect(dialog.open).toBe(true);
@@ -68,6 +75,14 @@ describe('InstanceDetailsDialogComponent', () => {
     expect(root.querySelector('.mono-sub')?.textContent).toContain(RUNNING.instanceId);
     expect(root.querySelector('.details-grid')?.textContent).toContain('Research Dev');
     expect(root.querySelector('.details-summary')?.textContent).toContain('Health: healthy');
+    expect(root.querySelectorAll('app-instance-status-badge')).toHaveLength(1);
+    expect(root.querySelectorAll('app-instance-action-button')).toHaveLength(2);
+    expect(
+      root.querySelector('app-instance-action-button[data-variant="details-primary"]'),
+    ).not.toBeNull();
+    expect(
+      root.querySelector('app-instance-action-button[data-variant="details-reboot"]'),
+    ).not.toBeNull();
     expect(root.querySelector('.schedule-box')?.textContent).toContain('Weekdays 08:00–18:00');
   });
 
@@ -87,11 +102,19 @@ describe('InstanceDetailsDialogComponent', () => {
     const requested = vi.fn();
     fixture.componentInstance.actionRequested.subscribe(requested);
     fixture.componentInstance.open(RUNNING);
-    await fixture.whenStable();
+    await render(fixture);
 
     const root = fixture.nativeElement as HTMLElement;
-    root.querySelector<HTMLButtonElement>('.button-primary')!.click();
-    root.querySelector<HTMLButtonElement>('.button-warning')!.click();
+    root
+      .querySelector<HTMLButtonElement>(
+        'app-instance-action-button[data-variant="details-primary"] button',
+      )!
+      .click();
+    root
+      .querySelector<HTMLButtonElement>(
+        'app-instance-action-button[data-variant="details-reboot"] button',
+      )!
+      .click();
 
     expect(requested).toHaveBeenNthCalledWith(1, { instance: RUNNING, action: 'stop' });
     expect(requested).toHaveBeenNthCalledWith(2, { instance: RUNNING, action: 'reboot' });
@@ -101,25 +124,41 @@ describe('InstanceDetailsDialogComponent', () => {
   it('disables actions while another instance operation is busy', async () => {
     const { fixture } = await create();
     fixture.componentRef.setInput('busy', true);
-    await fixture.whenStable();
+    await render(fixture);
     fixture.componentInstance.open(RUNNING);
-    await fixture.whenStable();
+    await render(fixture);
 
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector<HTMLButtonElement>('.button-primary')?.disabled).toBe(true);
-    expect(root.querySelector<HTMLButtonElement>('.button-warning')?.disabled).toBe(true);
+    expect(
+      root.querySelector<HTMLButtonElement>(
+        'app-instance-action-button[data-variant="details-primary"] button',
+      )?.disabled,
+    ).toBe(true);
+    expect(
+      root.querySelector<HTMLButtonElement>(
+        'app-instance-action-button[data-variant="details-reboot"] button',
+      )?.disabled,
+    ).toBe(true);
   });
 
   it('displays protection and missing schedule without permitting operations', async () => {
     const { fixture } = await create();
     fixture.componentInstance.open(PROTECTED);
-    await fixture.whenStable();
+    await render(fixture);
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Production change window required');
     expect(root.textContent).toContain('No schedule configured');
-    expect(root.querySelector<HTMLButtonElement>('.button-primary')?.disabled).toBe(true);
-    expect(root.querySelector<HTMLButtonElement>('.button-warning')?.disabled).toBe(true);
+    expect(
+      root.querySelector<HTMLButtonElement>(
+        'app-instance-action-button[data-variant="details-primary"] button',
+      )?.disabled,
+    ).toBe(true);
+    expect(
+      root.querySelector<HTMLButtonElement>(
+        'app-instance-action-button[data-variant="details-reboot"] button',
+      )?.disabled,
+    ).toBe(true);
   });
 
   it('reflects updated instances while it is open', async () => {
@@ -128,12 +167,16 @@ describe('InstanceDetailsDialogComponent', () => {
     fixture.componentRef.setInput('instances', [
       { ...RUNNING, state: 'stopped', permittedActions: ['start'] },
     ]);
-    await fixture.whenStable();
+    await render(fixture);
 
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('.state-pill')?.textContent).toContain('Stopped');
-    expect(root.querySelector('.button-primary')?.textContent).toContain('Start instance');
-    expect(root.querySelector('.button-warning')).toBeNull();
+    expect(
+      root.querySelector('app-instance-action-button[data-variant="details-primary"]')?.textContent,
+    ).toContain('Start instance');
+    expect(
+      root.querySelector('app-instance-action-button[data-variant="details-reboot"]'),
+    ).toBeNull();
   });
 
   it('closes on button activation and restores the triggering element focus', async () => {
@@ -144,7 +187,7 @@ describe('InstanceDetailsDialogComponent', () => {
     try {
       trigger.focus();
       fixture.componentInstance.open(RUNNING);
-      await fixture.whenStable();
+      await render(fixture);
 
       (fixture.nativeElement as HTMLElement)
         .querySelector<HTMLButtonElement>('[aria-label="Close instance details"]')!
@@ -163,7 +206,7 @@ describe('InstanceDetailsDialogComponent', () => {
     fixture.componentInstance.open(RUNNING);
     dialog.removeAttribute('open');
     dialog.dispatchEvent(new Event('close'));
-    await fixture.whenStable();
+    await render(fixture);
     expect(fixture.componentInstance.selectedInstance()).toBeNull();
   });
 });

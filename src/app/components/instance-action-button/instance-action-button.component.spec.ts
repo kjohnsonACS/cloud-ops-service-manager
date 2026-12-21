@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Ec2Instance, InstanceAction } from '../../models/instance.model';
@@ -6,6 +6,13 @@ import {
   InstanceActionButtonComponent,
   InstanceActionButtonVariant,
 } from './instance-action-button.component';
+
+/** Flush signal-input updates through the component and its OnPush children. */
+async function render(fixture: ComponentFixture<InstanceActionButtonComponent>): Promise<void> {
+  fixture.detectChanges();
+  await fixture.whenStable();
+  fixture.detectChanges();
+}
 
 const RUNNING: Ec2Instance = {
   key: '111111111111/us-east-1/i-1',
@@ -46,7 +53,7 @@ describe('InstanceActionButtonComponent', () => {
     fixture.componentRef.setInput('action', action);
     fixture.componentRef.setInput('variant', variant);
     fixture.componentRef.setInput('busy', busy);
-    await fixture.whenStable();
+    await render(fixture);
 
     const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
       'button',
@@ -78,7 +85,7 @@ describe('InstanceActionButtonComponent', () => {
 
     fixture.componentRef.setInput('variant', 'details-reboot');
     fixture.componentRef.setInput('action', 'reboot');
-    await fixture.whenStable();
+    await render(fixture);
     expect(button.classList.contains('button-warning')).toBe(true);
     expect(button.textContent?.trim()).toBe('Reboot');
   });
@@ -121,7 +128,7 @@ describe('InstanceActionButtonComponent', () => {
     });
     expect(button.disabled).toBe(true);
     fixture.componentRef.setInput('instance', STOPPED);
-    await fixture.whenStable();
+    await render(fixture);
     // 'stop' is not valid for a stopped instance.
     expect(button.disabled).toBe(true);
   });
@@ -131,13 +138,13 @@ describe('InstanceActionButtonComponent', () => {
     const requested = vi.fn();
     fixture.componentInstance.actionRequested.subscribe(requested);
     fixture.componentRef.setInput('instance', STOPPED);
-    await fixture.whenStable();
+    await render(fixture);
     expect(button.disabled).toBe(true);
     fixture.componentInstance.requestAction();
     expect(requested).not.toHaveBeenCalled();
 
     fixture.componentRef.setInput('action', 'start');
-    await fixture.whenStable();
+    await render(fixture);
     expect(button.disabled).toBe(false);
     expect(button.getAttribute('aria-label')).toBe('Start Research API');
     button.click();

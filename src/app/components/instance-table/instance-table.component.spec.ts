@@ -1,7 +1,14 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { Ec2Instance } from '../../models/instance.model';
 import { InstanceTableComponent } from './instance-table.component';
+
+/** Flush signal-input updates through the component and its OnPush children. */
+async function render(fixture: ComponentFixture<InstanceTableComponent>): Promise<void> {
+  fixture.detectChanges();
+  await fixture.whenStable();
+  fixture.detectChanges();
+}
 
 const RUNNING: Ec2Instance = {
   key: '111111111111:us-east-1:i-alpha',
@@ -59,7 +66,7 @@ describe('InstanceTableComponent', () => {
 
     const fixture = TestBed.createComponent(InstanceTableComponent);
     fixture.componentRef.setInput('instances', instances);
-    await fixture.whenStable();
+    await render(fixture);
     return fixture;
   }
 
@@ -115,8 +122,14 @@ describe('InstanceTableComponent', () => {
     fixture.componentInstance.actionRequested.subscribe(onAction);
     const root = fixture.nativeElement as HTMLElement;
 
-    root.querySelector<HTMLButtonElement>('[aria-label="Stop Alpha API"]')!.click();
-    root.querySelector<HTMLButtonElement>('[aria-label="Start Beta Worker"]')!.click();
+    root
+      .querySelector<HTMLButtonElement>('app-instance-action-button [aria-label="Stop Alpha API"]')!
+      .click();
+    root
+      .querySelector<HTMLButtonElement>(
+        'app-instance-action-button [aria-label="Start Beta Worker"]',
+      )!
+      .click();
 
     expect(onAction).toHaveBeenNthCalledWith(1, { instance: RUNNING, action: 'stop' });
     expect(onAction).toHaveBeenNthCalledWith(2, { instance: STOPPED, action: 'start' });
@@ -136,10 +149,10 @@ describe('InstanceTableComponent', () => {
     const onAction = vi.fn();
     fixture.componentInstance.actionRequested.subscribe(onAction);
     fixture.componentRef.setInput('busyKey', STOPPED.key);
-    await fixture.whenStable();
+    await render(fixture);
 
     const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
-      '[aria-label="Stop Alpha API"]',
+      'app-instance-action-button [aria-label="Stop Alpha API"]',
     );
     expect(button?.disabled).toBe(true);
 
@@ -151,7 +164,7 @@ describe('InstanceTableComponent', () => {
   it('updates rows when its parent supplies a new array', async () => {
     const fixture = await create();
     fixture.componentRef.setInput('instances', [STOPPED]);
-    await fixture.whenStable();
+    await render(fixture);
     const root = fixture.nativeElement as HTMLElement;
 
     const rows = root.querySelectorAll<HTMLTableRowElement>('.instance-table tbody tr');
