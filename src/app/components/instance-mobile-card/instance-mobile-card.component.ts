@@ -7,14 +7,14 @@ import { InstanceActionRequest } from '../../models/instance-directory.model';
 import {
   canPerformInstanceAction,
   instanceActionLabel,
-  instanceStatusLabel,
   primaryInstanceAction,
 } from '../../models/instance-presentation';
-
+import { InstanceStatusBadgeComponent } from '../instance-status-badge/instance-status-badge.component';
 
 @Component({
   selector: 'app-instance-mobile-card',
   standalone: true,
+  imports: [InstanceStatusBadgeComponent],
   templateUrl: './instance-mobile-card.component.html',
   styleUrl: './instance-mobile-card.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,7 +28,6 @@ export class InstanceMobileCardComponent {
 
   readonly actionRequested = output<InstanceActionRequest>();
 
-  readonly statusLabel = instanceStatusLabel;
   readonly actionLabel = instanceActionLabel;
   readonly primaryAction = primaryInstanceAction;
 

@@ -22,14 +22,7 @@
 
     <div class="modal-body">
         <div class="details-summary">
-            <span class="state-pill" [class.is-running]="inst.state === 'running'"
-                [class.is-stopped]="inst.state === 'stopped'" [class.is-transition]="
-            inst.state === 'pending' ||
-            inst.state === 'stopping'
-          ">
-                <span class="status-dot" aria-hidden="true"></span>
-                {{ statusLabel(inst.state) }}
-            </span>
+            <app-instance-status-badge [state]="inst.state" />
 
             <span class="health-chip">
                 Health: {{ inst.health }}
