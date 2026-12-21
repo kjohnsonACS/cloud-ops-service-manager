@@ -36,7 +36,7 @@ export class LiveInstanceRepository extends InstanceRepository {
       }),
     );
     const data = (await response.json()) as DashboardData;
-    if (!Array.isArray(data?.instances) || !Array.isArray(data?.activity)) {
+    if (!Array.isArray(data?.instances) || !Array.isArray(data?.activityEvents)) {
       throw new Error('Invalid dashboard response from the resource service.');
     }
     return data;

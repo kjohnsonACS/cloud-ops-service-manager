@@ -1,6 +1,6 @@
 import { ApplicationConfig, inject, provideZonelessChangeDetection } from '@angular/core';
 import { AuthService } from './auth/auth.service';
-import { DemoInstanceRepository } from './data/demo-instance.repository';
+import { MockInstanceRepository } from './data/mock-instance.repository';
 import { LiveInstanceRepository } from './data/live-instance.repository';
 import { InstanceRepository } from './services/instance.repository';
 
@@ -8,13 +8,13 @@ import { InstanceRepository } from './services/instance.repository';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
-    DemoInstanceRepository,
+    MockInstanceRepository,
     LiveInstanceRepository,
     {
       provide: InstanceRepository,
       useFactory: () =>
         inject(AuthService).mode === 'demo'
-          ? inject(DemoInstanceRepository)
+          ? inject(MockInstanceRepository)
           : inject(LiveInstanceRepository),
     },
   ],
