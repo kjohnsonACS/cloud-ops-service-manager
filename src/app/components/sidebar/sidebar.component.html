@@ -9,9 +9,8 @@
                 <path d="M17 10h5M17 22h5" />
             </svg>
         </div>
-
         <div>
-            <span class="brand-sub">EC2 OPERATIONS</span>
+            <span class="brand-sub">Cloud Ops Self-Service Manager</span>
         </div>
     </div>
 
@@ -36,16 +35,9 @@
                 <rect x="3" y="14" width="18" height="6" rx="2" />
                 <path d="M7 7h.01M7 17h.01M12 7h6M12 17h6" />
             </svg>
-
             <span>Instances</span>
-
-            <span class="nav-count" aria-hidden="true">
-                {{ instanceCount() }}
-            </span>
-
-            <span class="visually-hidden">
-                , {{ instanceCount() }} accessible instances
-            </span>
+            <span class="nav-count" aria-hidden="true">{{ instanceCount() }}</span>
+            <span class="visually-hidden">, {{ instanceCount() }} accessible instances</span>
         </button>
 
         <button type="button" class="nav-link" [class.active]="view() === 'activity'"
@@ -59,15 +51,11 @@
 
     <div class="sidebar-bottom">
         <div class="sidebar-profile">
-            <div class="avatar" aria-hidden="true">
-                {{ userInitials() }}
-            </div>
-
+            <div class="avatar" aria-hidden="true">{{ userInitials() }}</div>
             <div class="profile-meta">
                 <strong>{{ userName() }}</strong>
                 <small>{{ accessLabel() }}</small>
             </div>
-
             <span class="online-dot" aria-hidden="true"></span>
         </div>
     </div>

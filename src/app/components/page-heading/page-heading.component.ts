@@ -22,7 +22,7 @@ const PAGE_HEADINGS: Record<PortalView, HeadingContent> = {
   },
   activity: {
     title: 'Activity log',
-    description: 'A timeline of recent instance operations in this demo.',
+    description: 'A timeline of recent instance operations across your accessible resources.',
   },
 };
 

@@ -1,12 +1,11 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
+import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+import { LiveInstanceRepository } from './data/live-instance.repository';
 import { InstanceRepository } from './services/instance.repository';
-import { MockInstanceRepository } from './data/mock-instance.repository';
 
+/** Production uses only the authenticated live repository; demo fixtures are not imported. */
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    // REMOVE AFTER DEMO AND REPLACE WITH REAL CONSUMPTION
-    { provide: InstanceRepository, useClass: MockInstanceRepository }
-  ]
+    { provide: InstanceRepository, useClass: LiveInstanceRepository },
+  ],
 };

@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-
 import { PortalView } from '../../models/instance.model';
 
 export type BannerTheme = 'light' | 'dark';
@@ -15,12 +14,13 @@ export class BannerBarComponent {
   readonly view = input.required<PortalView>();
   readonly theme = input.required<BannerTheme>();
 
-  // [TODO: Keenan]: Replace with authenticated user/workspace data.
+  // TODO [Keenan]: Replace these values with authenticated user / workspace data
   readonly userName = input('Demo user');
   readonly userInitials = input('DU');
   readonly regionLabel = input('Multi-region demo');
 
   readonly themeToggle = output<void>();
+  readonly signOutRequested = output<void>();
 
   readonly currentPage = computed(() => {
     switch (this.view()) {
