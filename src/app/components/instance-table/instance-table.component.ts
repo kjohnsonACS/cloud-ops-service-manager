@@ -9,7 +9,6 @@ import { InstanceStatusBadgeComponent } from '../instance-status-badge/instance-
 import {
   canPerformInstanceAction,
   instanceActionLabel,
-  instanceStatusLabel,
   primaryInstanceAction,
 } from '../../models/instance-presentation';
 
