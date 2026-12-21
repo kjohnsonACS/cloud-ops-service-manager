@@ -1,9 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-
 import { PortalView } from '../../models/instance.model';
 
 export type BannerTheme = 'light' | 'dark';
 
+/**
+ * Presentational top-of-workspace banner.
+ * The parent owns navigation/theme state; this component only displays it
+ * and emits user intent. No AWS calls or authentication logic belong here.
+ */
 @Component({
   selector: 'app-banner-bar',
   standalone: true,
@@ -15,12 +19,13 @@ export class BannerBarComponent {
   readonly view = input.required<PortalView>();
   readonly theme = input.required<BannerTheme>();
 
-  // [TODO: Keenan]: Replace with authenticated user/workspace data.
+  // DEMO ONLY: replace these values with trusted user / workspace data later.
   readonly userName = input('Demo user');
   readonly userInitials = input('DU');
   readonly regionLabel = input('Multi-region demo');
 
   readonly themeToggle = output<void>();
+  readonly signOutRequested = output<void>();
 
   readonly currentPage = computed(() => {
     switch (this.view()) {
