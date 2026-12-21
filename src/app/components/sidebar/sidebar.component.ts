@@ -12,12 +12,9 @@ export class SidebarComponent {
   readonly view = input.required<PortalView>();
   readonly instanceCount = input.required<number>();
 
-  // DEMO ONLY: Replace these inputs with trusted authenticated user data later.
-  // Displaying this label/identity does NOT enforce any AWS permission.
-  readonly userName = input('Demo user');
-  readonly userInitials = input('DU');
-  readonly accessLabel = input('Illustrative access');
-  readonly workspaceNote = input('Demonstration workspace');
+  readonly userName = input<string>();
+  readonly userInitials = input<string>();
+  readonly accessLabel = input<string>();
 
   readonly viewSelected = output<PortalView>();
 

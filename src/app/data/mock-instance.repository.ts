@@ -1,5 +1,5 @@
 /**
- * DEMO ONLY — DELETE this class and mock.instances.ts when wiring the AWS API.
+ * MOCK DATA
  * Simulates a network request and a state transition in browser memory.
  * This is NOT authentication, IAM authorization, or EC2 command execution.
  */
