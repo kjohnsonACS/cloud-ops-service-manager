@@ -12,11 +12,12 @@ import {
   primaryInstanceAction,
 } from '../../models/instance-presentation';
 import { InstanceFiltersComponent } from '../instance-filters/instance-filters.component';
+import { InstanceTableComponent } from '../instance-table/instance-table.component';
 
 @Component({
   selector: 'app-instance-directory',
   standalone: true,
-  imports: [InstanceFiltersComponent],
+  imports: [InstanceFiltersComponent, InstanceTableComponent],
   templateUrl: './instance-directory.component.html',
   styleUrl: './instance-directory.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
