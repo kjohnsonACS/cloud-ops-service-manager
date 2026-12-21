@@ -12,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { Ec2Instance, InstanceAction } from '../../models/instance.model';
+import { Ec2Instance } from '../../models/instance.model';
 
 import { InstanceActionRequest } from '../../models/instance-directory.model';
 
