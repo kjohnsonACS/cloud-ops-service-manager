@@ -54,15 +54,7 @@
 
                 <!-- Current state -->
                 <td>
-                    <span class="state-pill" [class.is-running]="instance.state === 'running'"
-                        [class.is-stopped]="instance.state === 'stopped'" [class.is-transition]="
-                instance.state === 'pending' ||
-                instance.state === 'stopping'
-              ">
-                        <span class="status-dot" aria-hidden="true"></span>
-
-                        {{ statusLabel(instance.state) }}
-                    </span>
+                    <app-instance-status-badge [state]="instance.state" />
                 </td>
 
                 <!-- Schedule -->
