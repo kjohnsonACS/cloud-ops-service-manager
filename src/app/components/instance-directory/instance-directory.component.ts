@@ -2,8 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { Ec2Instance, InstanceAction, PortalView } from '../../models/instance.model';
 import {
   DEFAULT_INSTANCE_DIRECTORY_FILTERS,
-  DirectorySort,
-  DirectoryStateFilter,
   InstanceActionRequest,
   InstanceDirectoryFilters,
 } from '../../models/instance-directory.model';
