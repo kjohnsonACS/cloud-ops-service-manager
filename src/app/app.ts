@@ -22,6 +22,8 @@ import {
 } from './models/instance-directory.model';
 import { canPerformInstanceAction, instanceActionLabel } from './models/instance-presentation';
 import { InstanceStore } from './services/instance.store';
+import { AuthService } from './auth/auth.service';
+import { AuthGatewayComponent } from './components/auth-gateway/auth-gateway.component';
 
 type Theme = 'light' | 'dark';
 
@@ -29,14 +31,15 @@ type Theme = 'light' | 'dark';
   selector: 'app-root',
   standalone: true,
   imports: [
-    ActivityFeedComponent,
     BannerBarComponent,
-    ConfirmActionDialogComponent,
-    DashboardSummaryComponent,
-    InstanceDetailsDialogComponent,
-    InstanceDirectoryComponent,
-    PageHeadingComponent,
     SidebarComponent,
+    DashboardSummaryComponent,
+    InstanceDirectoryComponent,
+    ActivityFeedComponent,
+    InstanceDetailsDialogComponent,
+    ConfirmActionDialogComponent,
+    PageHeadingComponent,
+    AuthGatewayComponent,
   ],
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
@@ -44,6 +47,7 @@ type Theme = 'light' | 'dark';
 })
 export class App {
   readonly store = inject(InstanceStore);
+  readonly auth = inject(AuthService);
   readonly theme = signal<Theme>(this.initialTheme());
   readonly view = signal<PortalView>('overview');
   // Persist directory filters when switching between Overview, Instances and Activity.
@@ -61,7 +65,39 @@ export class App {
       document.documentElement.dataset['theme'] = theme;
       localStorage.setItem('ec2-demo-theme', theme);
     });
-    void this.store.load();
+    // Clear user-specific dashboard data whenever authentication is lost.
+    effect(() => {
+      if (!this.auth.isAuthenticated()) this.store.reset();
+    });
+    void this.initializeSession();
+  }
+
+  async initializeSession(): Promise<void> {
+    await this.auth.initialize();
+    if (this.auth.isAuthenticated()) await this.store.load();
+  }
+
+  async login(): Promise<void> {
+    await this.auth.signIn();
+    if (this.auth.isAuthenticated()) {
+      await this.store.load();
+      // The login button is removed from the DOM; move focus to the workspace.
+      requestAnimationFrame(() => document.getElementById('main-content')?.focus());
+    }
+  }
+
+  async logout(): Promise<void> {
+    const success = await this.auth.signOut();
+    if (!success) {
+      this.announcement.set('Sign out failed. Your session may still be active.');
+      return;
+    }
+    this.store.reset();
+    this.announcement.set('');
+    this.view.set('overview');
+    this.directoryFilters.set({ ...DEFAULT_INSTANCE_DIRECTORY_FILTERS });
+    // Restore a meaningful keyboard focus target after the dashboard disappears.
+    requestAnimationFrame(() => document.getElementById('auth-main')?.focus());
   }
 
   private initialTheme(): Theme {
