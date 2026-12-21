@@ -7,7 +7,6 @@ import {
 } from '../../models/instance-directory.model';
 import { InstanceDirectoryComponent } from './instance-directory.component';
 
-// TEST ONLY — these fixtures are not imported from the application demo repository.
 /** Flush signal-input updates through the component and its OnPush children. */
 async function render(fixture: ComponentFixture<InstanceDirectoryComponent>): Promise<void> {
   fixture.detectChanges();
