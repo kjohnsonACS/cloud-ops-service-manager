@@ -110,7 +110,7 @@ export class AuthService {
     this.error.set(null);
 
     if (this.mode === 'demo') {
-      this.user.set({ name: 'Demo user', initials: 'DU', accessLabel: 'Illustrative access' });
+      this.user.set({ name: 'Demo user', initials: 'DU', accessLabel: 'Self-Service User' });
       this.status.set('authenticated');
       return;
     }

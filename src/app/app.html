@@ -18,21 +18,10 @@
 
   <div class="workspace">
     <app-banner-bar [userName]="auth.user()?.name ?? ''" [userInitials]="auth.user()?.initials ?? ''"
-      [regionLabel]="auth.mode === 'demo' ? 'Multi-region demo' : 'Authorized regions'" (signOutRequested)="logout()"
+      [regionLabel]="'Authorized regions'" (signOutRequested)="logout()"
       [view]="view()" [theme]="theme()" (themeToggle)="toggleTheme()" />
 
     <main id="main-content" class="main-content" tabindex="-1">
-      @if (auth.mode === 'demo') {
-      <div class="demo-banner" role="note">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 10.5v5M12 7.5h.01" />
-        </svg>
-        <div><strong>Interactive demo environment</strong><span>All instances, permissions, schedules, and operations
-            are simulated. No AWS account is connected.</span></div>
-        <span class="demo-banner-pill">DEMO MODE</span>
-      </div>
-      }
       <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ announcement() }}</p>
 
       @if (auth.error()) {
@@ -66,8 +55,7 @@
         (viewAllRequested)="setView('activity')" />
       }
       }
-      <footer class="site-footer"><span>Cloud Ops Self-Service Manager</span><span>{{ auth.mode === 'demo' ?
-          'Illustrative data only · No real AWS operations' : 'Access controlled by your organization' }}</span>
+      <footer class="site-footer"><span>Cloud Ops Self-Service Manager</span>
       </footer>
     </main>
   </div>
