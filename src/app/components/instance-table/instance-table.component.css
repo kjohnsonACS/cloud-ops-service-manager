@@ -14,20 +14,6 @@ svg {
     flex: none;
 }
 
-.button {
-    min-height: 42px;
-    padding: 10px 15px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: 720;
-    line-height: 1.25;
-    border: 1px solid transparent;
-    white-space: nowrap;
-}
 
 .icon-button {
     flex: none;
@@ -190,21 +176,6 @@ svg {
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
-}
-
-.button-table {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--text);
-    min-height: 36px;
-    min-width: 65px;
-    padding: 8px 10px;
-    font-size: 11px;
-}
-
-.button-table:hover:not(:disabled) {
-    border-color: var(--accent);
-    color: var(--accent);
 }
 
 .row-actions .icon-button {
