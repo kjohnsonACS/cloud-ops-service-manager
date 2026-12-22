@@ -28,7 +28,11 @@ describe('PageHeadingComponent', () => {
       'Manage, monitor, and take action on the resources you can access.',
     ],
     ['instances', 'Your instances', 'Find and manage your accessible EC2 resources.'],
-    ['activity', 'Activity log', 'A timeline of recent instance operations across your accessible resources.'],
+    [
+      'activity',
+      'Activity log',
+      'A timeline of recent instance operations across your accessible resources.',
+    ],
   ] as const)('shows the correct copy for %s', async (view, title, description) => {
     const fixture = await create(view);
     const root = fixture.nativeElement as HTMLElement;
