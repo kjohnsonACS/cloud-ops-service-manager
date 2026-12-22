@@ -6,7 +6,6 @@ import { instanceActionLabel } from '../../models/instance-presentation';
 
 export type ActivityFeedMode = 'preview' | 'full';
 
-
 @Component({
   selector: 'app-activity-feed',
   standalone: true,

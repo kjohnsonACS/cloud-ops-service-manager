@@ -15,7 +15,6 @@ import { InstanceFiltersComponent } from '../instance-filters/instance-filters.c
 import { InstanceTableComponent } from '../instance-table/instance-table.component';
 import { InstanceMobileCardComponent } from '../instance-mobile-card/instance-mobile-card.component';
 
-
 @Component({
   selector: 'app-instance-directory',
   standalone: true,

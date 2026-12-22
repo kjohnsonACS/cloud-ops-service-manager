@@ -5,10 +5,7 @@ import { SidebarComponent } from './sidebar.component';
 import { PortalView } from '../../models/instance.model';
 
 describe('SidebarComponent', () => {
-  async function create(
-    view: PortalView = 'overview',
-    instanceCount = 12,
-  ) {
+  async function create(view: PortalView = 'overview', instanceCount = 12) {
     TestBed.configureTestingModule({
       imports: [SidebarComponent],
     });
@@ -30,9 +27,11 @@ describe('SidebarComponent', () => {
       fixture.nativeElement.querySelectorAll('.nav-link'),
     ) as HTMLButtonElement[];
 
-    expect(
-      buttons.map(button => button.getAttribute('aria-current')),
-    ).toEqual([null, 'page', null]);
+    expect(buttons.map((button) => button.getAttribute('aria-current'))).toEqual([
+      null,
+      'page',
+      null,
+    ]);
   });
 
   it('emits the requested view without changing its input', async () => {
@@ -41,10 +40,12 @@ describe('SidebarComponent', () => {
 
     fixture.componentInstance.viewSelected.subscribe(onSelected);
 
-    const navLinks = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.nav-link');
+    const navLinks = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>(
+      '.nav-link',
+    );
 
-    const activityButton = Array.from(navLinks).find(
-      button => button.textContent?.includes('Activity'),
+    const activityButton = Array.from(navLinks).find((button) =>
+      button.textContent?.includes('Activity'),
     ) as HTMLButtonElement;
 
     activityButton.click();
@@ -57,9 +58,7 @@ describe('SidebarComponent', () => {
   it('renders and updates the accessible instance count', async () => {
     const fixture = await create('overview', 4);
 
-    const count = fixture.nativeElement.querySelector(
-      '.nav-count',
-    ) as HTMLElement;
+    const count = fixture.nativeElement.querySelector('.nav-count') as HTMLElement;
 
     expect(count.textContent?.trim()).toBe('4');
 
@@ -68,11 +67,11 @@ describe('SidebarComponent', () => {
 
     expect(count.textContent?.trim()).toBe('9');
 
-    const instancesButton =
-      fixture.nativeElement.querySelectorAll('.nav-link')[1] as HTMLButtonElement;
+    const instancesButton = fixture.nativeElement.querySelectorAll(
+      '.nav-link',
+    )[1] as HTMLButtonElement;
 
-    expect(instancesButton.textContent)
-      .toContain('9 accessible instances');
+    expect(instancesButton.textContent).toContain('9 accessible instances');
   });
 
   it('shows illustrative user data without a fake profile button', async () => {
@@ -83,9 +82,7 @@ describe('SidebarComponent', () => {
 
     await fixture.whenStable();
 
-    const profile = fixture.nativeElement.querySelector(
-      '.sidebar-profile',
-    ) as HTMLElement;
+    const profile = fixture.nativeElement.querySelector('.sidebar-profile') as HTMLElement;
 
     expect(profile.textContent).toContain('Example user');
     expect(profile.textContent).toContain('EU');

@@ -29,7 +29,8 @@ export class MockInstanceRepository extends InstanceRepository {
     if (!instance.permittedActions.includes(action) || instance.protectedReason) {
       throw new Error('This mock user is not permitted to perform that operation.');
     }
-    if (action === 'start' && instance.state !== 'stopped') throw new Error('Instance is not stopped.');
+    if (action === 'start' && instance.state !== 'stopped')
+      throw new Error('Instance is not stopped.');
     if ((action === 'stop' || action === 'reboot') && instance.state !== 'running') {
       throw new Error('Instance must be running for this operation.');
     }
